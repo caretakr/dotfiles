@@ -1,0 +1,9 @@
+---
+##
+## Workspace 4 config
+##
+
+session_name: "workspace-4"
+windows:
+  - panes:
+      -

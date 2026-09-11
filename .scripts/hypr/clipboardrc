@@ -22,26 +22,17 @@ main() {
   done
 
   _popup() {
-    local state=$(/usr/bin/systemctl --user show -p ActiveState 'foot-clipboard.service' | /usr/bin/cut -d= -f2)
+    hyprctl dispatch -- togglespecialworkspace clipboard
 
-    if [ "$state" = 'failed' ]; then
-      /usr/bin/systemctl --user reset-failed 'foot-clipboard.service' &&
-        state='inactive'
-    fi
-
-    /usr/bin/hyprctl dispatch -- togglespecialworkspace clipboard
-
-    if [ "$state" = 'inactive' ]; then
-      /usr/bin/systemd-run \
-        --user \
-        --slice='foot.slice' \
-        --unit='foot-clipboard' \
+    if ! hyprctl clients -j | jq -e '.[] | select(.class == "alacritty.clipboard")' > /dev/null 2>&1; then
+    systemd-run --user \
         --nice=15 \
-        -- \
-        /usr/bin/foot \
-        --app-id='foot.clipboard' \
-        --override='font=FiraCode Nerd Font:size=24' \
-        -e "$HOME/.scripts/hypr/clipboardrc"
+        --slice="clipboard" \
+        --unit="clipboard-$(uuidgen)" \
+        alacritty \
+        --class 'alacritty.clipboard' \
+        --option 'font.size=18' \
+        --command "$HOME/.scripts/hypr/clipboardrc"
     fi
   }
 

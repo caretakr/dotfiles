@@ -1,0 +1,9 @@
+---
+##
+## Workspace 6 config
+##
+
+session_name: "workspace-6"
+windows:
+  - panes:
+      -

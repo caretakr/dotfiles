@@ -1,41 +1,54 @@
 #!/bin/sh
 
-##
-## Scratchpad script
-##
+#
+# Scratchpad script
+#
 
 main() {
-  local state=$(/usr/bin/systemctl --user show -p ActiveState 'foot@scratchpad.service' | /usr/bin/cut -d= -f2)
+  session_name="scratchpad"
+  service_name="tmux@${session_name}.service"
+  emulator="foot"
+  class_name="$emulator.${session_name}"
+  tmux_socket="$XDG_RUNTIME_DIR/tmux-$session_name"
 
-  if [ "$state" = 'failed' ]; then
-    /usr/bin/systemctl --user reset-failed 'foot@scratchpad.service' &&
-      state='inactive'
+  if ! systemctl --user is-active --quiet "$service_name"; then
+    systemctl --user start "$service_name"
+
+    attempts=0
+
+    while [ ! -S "$tmux_socket" ]; do
+      if [ "$attempts" -ge 50 ]; then
+        exit 1
+      fi
+
+      sleep 0.1
+
+      attempts=$((attempts + 1))
+    done
   fi
 
   /usr/bin/hyprctl dispatch -- togglespecialworkspace scratchpad
 
-  if [ "$state" = 'inactive' ]; then
-    command="new-session -s 0"
+  if ! hyprctl clients -j | jq -e '.[] | select(.class == "'"$class_name"'")' > /dev/null 2>&1; then
+    command="new-session -s $session_name"
 
     if \
-      /usr/bin/tmux \
-        -S /run/user/${UID}/tmux-scratchpad \
+      tmux \
+        -S "$tmux_socket" \
         has-session \
-        -t scratchpad 2>/dev/null \
+        -t "$session_name" 2>/dev/null \
     ; then
-      command="attach-session -t scratchpad"
+      command="attach-session -t $session_name"
     fi
 
-    /usr/bin/systemd-run \
-      --user \
-      --slice='foot.slice' \
-      --unit='foot@scratchpad' \
+    systemd-run --user \
       --nice=15 \
-      -- \
-      /usr/bin/foot \
-      --app-id="foot.scratchpad" \
+      --slice="terminal-$session_name" \
+      --unit="$emulator-$(uuidgen)" \
+      $emulator \
+      --app-id "$class_name" \
       /usr/bin/tmux \
-      -S /run/user/${UID}/tmux-scratchpad \
+      -S $tmux_socket \
       $command
   fi
 }

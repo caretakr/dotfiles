@@ -1,0 +1,9 @@
+---
+##
+## Workspace 2 config
+##
+
+session_name: "workspace-2"
+windows:
+  - panes:
+      -

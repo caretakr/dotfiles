@@ -7,7 +7,6 @@ return {
     "romgrk/barbar.nvim",
     event = "VeryLazy",
     dependencies = {
-      "lewis6991/gitsigns.nvim",
       "echasnovski/mini.icons",
     },
     keys = {
@@ -39,62 +38,123 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    dependencies = {
-      "echasnovski/mini.icons",
-    },
     opts = function()
       local icons = require("core.icons")
+      local utils = require("core.utils")
+
       local lualine_require = require("lualine_require")
 
       -- PERF: Disable lualine custom require
       lualine_require.require = require
 
+      -- vim.o.laststatus = vim.g.lualine_laststatus
+
       return {
         options = {
-          component_separators = { left = "", right = "" },
+          component_separators = {
+            left = "",
+            right = "",
+          },
+          -- globalstatus = vim.o.laststatus == 3,
           globalstatus = true,
+          disabled_filetypes = {
+            statusline = {
+              "snacks_dashboard",
+            },
+          },
           theme = function()
-            local colors = require("catppuccin.palettes").get_palette("mocha")
+            local C = require("catppuccin.palettes").get_palette()
 
             return {
               normal = {
-                a = { bg = colors.blue, fg = colors.mantle, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.blue },
-                c = { bg = colors.base, fg = colors.text },
+                a = {
+                  bg = C.blue,
+                  fg = C.mantle,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.blue, C.base, 0.75),
+                  fg = C.text,
+                },
+                c = {
+                  fg = C.text,
+                },
               },
-
               insert = {
-                a = { bg = colors.green, fg = colors.base, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.green },
+                a = {
+                  bg = C.green,
+                  fg = C.base,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.green, C.base, 0.75),
+                  fg = C.green,
+                },
               },
-
               terminal = {
-                a = { bg = colors.green, fg = colors.base, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.green },
+                a = {
+                  bg = C.green,
+                  fg = C.base,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.green, C.base, 0.75),
+                  fg = C.green,
+                },
               },
-
               command = {
-                a = { bg = colors.peach, fg = colors.base, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.peach },
+                a = {
+                  bg = C.peach,
+                  fg = C.base,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.peach, C.base, 0.75),
+                  fg = C.peach,
+                },
               },
               visual = {
-                a = { bg = colors.mauve, fg = colors.base, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.mauve },
+                a = {
+                  bg = C.mauve,
+                  fg = C.base,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.mauve, C.base, 0.75),
+                  fg = C.mauve,
+                },
               },
               replace = {
-                a = { bg = colors.red, fg = colors.base, gui = "bold" },
-                b = { bg = colors.surface0, fg = colors.red },
+                a = {
+                  bg = C.red,
+                  fg = C.base,
+                  gui = "bold",
+                },
+                b = {
+                  bg = utils.blend(C.red, C.base, 0.75),
+                  fg = C.red,
+                },
               },
               inactive = {
-                a = { bg = colors.base, fg = colors.blue },
-                b = { bg = colors.base, fg = colors.surface1, gui = "bold" },
-                c = { bg = colors.base, fg = colors.overlay0 },
+                a = {
+                  fg = C.subtext0,
+                  gui = "bold",
+                },
+                b = {
+                  fg = C.subtext0,
+                },
+                c = {
+                  fg = C.subtext0,
+                },
               },
             }
           end,
         },
         sections = {
-          lualine_b = { "branch", "diff" },
+          lualine_b = {
+            "branch",
+            "diff",
+          },
           lualine_c = {
             {
               "windows",
@@ -111,7 +171,11 @@ return {
 
                 return not vim.tbl_contains(filetypes, filetype) and bufname ~= ""
               end,
-              disabled_buftypes = { "quickfix", "prompt", "nofile" },
+              disabled_buftypes = {
+                "quickfix",
+                "prompt",
+                "nofile",
+              },
               show_filename_only = false,
             },
             "searchcount",
@@ -119,7 +183,6 @@ return {
             "command",
           },
           lualine_x = {
-            "copilot",
             {
               "diagnostics",
               symbols = {
@@ -132,19 +195,8 @@ return {
           },
         },
         inactive_sections = {
-          lualine_b = { "branch", "diff" },
           lualine_c = {},
-          lualine_x = {
-            {
-              "diagnostics",
-              symbols = {
-                error = icons.diagnostics.Error,
-                warn = icons.diagnostics.Warn,
-                info = icons.diagnostics.Info,
-                hint = icons.diagnostics.Hint,
-              },
-            },
-          },
+          lualine_x = {},
         },
         extensions = {
           "fzf",
@@ -152,6 +204,15 @@ return {
           "trouble",
         },
       }
+    end,
+    init = function()
+      vim.g.lualine_laststatus = vim.o.laststatus
+
+      if vim.fn.argc(-1) > 0 then
+        vim.o.statusline = " " -- set an empty statusline till lualine loads
+      else
+        vim.o.laststatus = 0 -- hide the statusline on the starter page
+      end
     end,
   },
 }

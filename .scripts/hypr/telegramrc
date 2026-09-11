@@ -1,0 +1,19 @@
+#!/bin/bash
+
+##
+## Telegram
+##
+
+main() {
+  hyprctl dispatch -- togglespecialworkspace telegram
+
+  if ! hyprctl clients -j | jq -e '.[] | select(.class == "org.telegram.desktop")' > /dev/null 2>&1; then
+    systemd-run --user \
+      --nice=15 \
+      --slice="telegram" \
+      --unit="telegram-$(uuidgen)" \
+      Telegram
+  fi
+}
+
+main "$@"

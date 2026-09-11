@@ -5,6 +5,7 @@
 local M = {}
 
 M.lsp = require("core.utils.lsp")
+M["tree-sitter"] = require("core.utils.tree-sitter")
 
 local is_inside_work_tree = {}
 

@@ -7,7 +7,7 @@ After=graphical-session-pre.target
 
 [Service]
 Slice=hyprland.slice
-ExecStart=/usr/bin/Hyprland
+ExecStart=/usr/bin/hyprland
+OOMScoreAdjust=-500
 Restart=on-failure
 RestartSec=1
-Nice=0

@@ -1,0 +1,9 @@
+---
+##
+## Workspace 7 config
+##
+
+session_name: "workspace-7"
+windows:
+  - panes:
+      -

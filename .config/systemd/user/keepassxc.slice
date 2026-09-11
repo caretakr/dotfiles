@@ -1,4 +1,3 @@
 [Slice]
-MemorySwapMax=0
-MemoryZSwapMax=0
-ManagedOOMPreference=avoid
+IOWeight=2500
+StartupIOWeight=2500

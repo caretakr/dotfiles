@@ -115,7 +115,7 @@ return {
                 desc = desc:gsub(" with ws", "")
               end
 
-              ret[#ret + 1] = { prefix .. obj[1], desc = obj.desc }
+              ret[#ret + 1] = { prefix .. obj[1], desc = desc }
             end
           end
 
@@ -127,26 +127,36 @@ return {
     end,
   },
   {
+    "echasnovski/mini.extra",
+    opts = {},
+  },
+  {
     "echasnovski/mini.icons",
     lazy = true,
     opts = {
       file = {
         [".eslintrc.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
+        [".keep"] = { glyph = "󰊢", hl = "MiniIconsGrey" },
         [".node-version"] = { glyph = "", hl = "MiniIconsGreen" },
         [".prettierrc"] = { glyph = "", hl = "MiniIconsPurple" },
         [".yarnrc.yml"] = { glyph = "", hl = "MiniIconsBlue" },
+        ["devcontainer.json"] = { glyph = "", hl = "MiniIconsAzure" },
         ["eslint.config.js"] = { glyph = "󰱺", hl = "MiniIconsYellow" },
         ["package.json"] = { glyph = "", hl = "MiniIconsGreen" },
         ["tsconfig.json"] = { glyph = "", hl = "MiniIconsAzure" },
         ["tsconfig.build.json"] = { glyph = "", hl = "MiniIconsAzure" },
         ["yarn.lock"] = { glyph = "", hl = "MiniIconsBlue" },
       },
+      filetype = {
+        dotenv = { glyph = "", hl = "MiniIconsYellow" },
+      },
     },
-    config = function(_, opts)
-      require("mini.icons").setup(opts)
+    init = function()
+      package.preload["nvim-web-devicons"] = function()
+        require("mini.icons").mock_nvim_web_devicons()
 
-      -- Mimic `nvim-web-devicons`
-      MiniIcons.mock_nvim_web_devicons()
+        return package.loaded["nvim-web-devicons"]
+      end
     end,
   },
   {
@@ -175,7 +185,7 @@ return {
     end,
     opts = {
       mappings = {
-        -- Move visual selection in Visual mode. Defaults are Alt (Meta) + hjkl.
+        -- Move visual selection in Visual mode
         left = "<S-h>",
         right = "<S-l>",
         down = "<S-j>",
@@ -189,53 +199,53 @@ return {
       },
     },
   },
-  {
-    "echasnovski/mini.pairs",
-    event = "VeryLazy",
-    opts = {
-      modes = {
-        insert = true,
-        command = true,
-        terminal = false,
-      },
-      skip_next = [=[[%w%%%'%[%"%.%`%$]]=], -- skip autopair when next character is one of these
-      skip_ts = { "string" }, -- skip autopair when the cursor is inside these treesitter nodes
-      skip_unbalanced = true, -- skip autopair when next character closes with more closings
-      markdown = true, -- better deal with markdown code blocks
-    },
-  },
-  {
-    "echasnovski/mini.surround",
-    keys = function(_, keys)
-      local utils = require("core.utils")
-      local opts = utils.get_opts("mini.surround")
-
-      local mappings = {
-        { opts.mappings.add, desc = "Add surrounding", mode = { "n", "v" } },
-        { opts.mappings.delete, desc = "Delete surrounding" },
-        { opts.mappings.find, desc = "Find right rurrounding" },
-        { opts.mappings.find_left, desc = "Find left surrounding" },
-        { opts.mappings.highlight, desc = "Highlight surrounding" },
-        { opts.mappings.replace, desc = "Replace surrounding" },
-        { opts.mappings.update_n_lines, desc = "Update `MiniSurround.config.n_lines`" },
-      }
-
-      mappings = vim.tbl_filter(function(m)
-        return m[1] and #m[1] > 0
-      end, mappings)
-
-      return vim.list_extend(mappings, keys)
-    end,
-    opts = {
-      mappings = {
-        add = "gsa", -- Add surrounding in Normal and Visual modes
-        delete = "gsd", -- Delete surrounding
-        find = "gsf", -- Find surrounding (to the right)
-        find_left = "gsF", -- Find surrounding (to the left)
-        highlight = "gsh", -- Highlight surrounding
-        replace = "gsr", -- Replace surrounding
-        update_n_lines = "gsn", -- Update `n_lines`
-      },
-    },
-  },
+  -- {
+  --   "echasnovski/mini.pairs",
+  --   event = "VeryLazy",
+  --   opts = {
+  --     modes = {
+  --       insert = true,
+  --       command = true,
+  --       terminal = false,
+  --     },
+  --     skip_next = [=[[%w%%%'%[%"%.%`%$]]=], -- skip autopair when next character is one of these
+  --     skip_ts = { "string" }, -- skip autopair when the cursor is inside these treesitter nodes
+  --     skip_unbalanced = true, -- skip autopair when next character closes with more closings
+  --     markdown = true, -- better deal with markdown code blocks
+  --   },
+  -- },
+  -- {
+  --   "echasnovski/mini.surround",
+  --   keys = function(_, keys)
+  --     local utils = require("core.utils")
+  --     local opts = utils.get_opts("mini.surround")
+  --
+  --     local mappings = {
+  --       { opts.mappings.add, desc = "Add surrounding", mode = { "n", "v" } },
+  --       { opts.mappings.delete, desc = "Delete surrounding" },
+  --       { opts.mappings.find, desc = "Find right rurrounding" },
+  --       { opts.mappings.find_left, desc = "Find left surrounding" },
+  --       { opts.mappings.highlight, desc = "Highlight surrounding" },
+  --       { opts.mappings.replace, desc = "Replace surrounding" },
+  --       { opts.mappings.update_n_lines, desc = "Update `MiniSurround.config.n_lines`" },
+  --     }
+  --
+  --     mappings = vim.tbl_filter(function(m)
+  --       return m[1] and #m[1] > 0
+  --     end, mappings)
+  --
+  --     return vim.list_extend(mappings, keys)
+  --   end,
+  --   opts = {
+  --     mappings = {
+  --       add = "gsa", -- Add surrounding in Normal and Visual modes
+  --       delete = "gsd", -- Delete surrounding
+  --       find = "gsf", -- Find surrounding (to the right)
+  --       find_left = "gsF", -- Find surrounding (to the left)
+  --       highlight = "gsh", -- Highlight surrounding
+  --       replace = "gsr", -- Replace surrounding
+  --       update_n_lines = "gsn", -- Update `n_lines`
+  --     },
+  --   },
+  -- },
 }

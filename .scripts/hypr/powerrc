@@ -1,8 +1,8 @@
 #!/bin/sh
 
-##
-## Power script
-##
+#
+# Power script
+#
 
 main() {
   local popup="0"
@@ -28,28 +28,18 @@ main() {
   }
 
   _popup() {
-    local state=$(/usr/bin/systemctl --user show -p ActiveState 'foot-power.service' | /usr/bin/cut -d= -f2)
-
-    if [ "$state" = 'failed' ]; then
-      /usr/bin/systemctl --user reset-failed 'foot-power.service' &&
-        state='inactive'
-    fi
-
     /usr/bin/hyprctl dispatch -- togglespecialworkspace power
 
-    if [ "$state" = 'inactive' ]; then
-      /usr/bin/systemd-run \
-        --user \
-        --slice='foot.slice' \
-        --unit='foot-power' \
+    if ! /usr/bin/hyprctl clients -j | jq -e '.[] | select(.class == "foot.power")' > /dev/null 2>&1; then
+      systemd-run --user \
         --nice=15 \
-        -- \
-        /usr/bin/foot \
-        --app-id='foot.power' \
-        --override='font=FiraCode Nerd Font:size=24' \
-        -e "$HOME/.scripts/hypr/powerrc"
+        --slice="power" \
+        --unit="power-$(uuidgen)" \
+        foot \
+        --class 'foot.power' \
+        --option 'font.size=24' \
+        --command "$HOME/.scripts/hypr/powerrc"
     fi
-
   }
 
   if [ "$popup" = "1" ]; then
@@ -64,9 +54,9 @@ main() {
   fi
 
   case "$choice" in
-  "Power off") /usr/bin/systemctl poweroff ;;
-  "Reboot") /usr/bin/systemctl reboot ;;
-  "Suspend") /usr/bin/systemctl suspend ;;
+    "Power off") /usr/bin/systemctl poweroff ;;
+    "Reboot") /usr/bin/systemctl reboot ;;
+    "Suspend") /usr/bin/systemctl suspend ;;
   esac
 }
 

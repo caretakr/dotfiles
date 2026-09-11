@@ -1,0 +1,9 @@
+---
+##
+## Workspace 10 config
+##
+
+session_name: "workspace-10"
+windows:
+  - panes:
+      -

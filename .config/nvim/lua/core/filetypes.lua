@@ -3,6 +3,7 @@
 --
 
 -- GitHub Actions
+--
 vim.filetype.add({
   pattern = {
     [".*/.github/workflows/.*%.ya?ml"] = "yaml.action",
@@ -11,6 +12,7 @@ vim.filetype.add({
 })
 
 -- Ansible playbooks
+--
 vim.filetype.add({
   pattern = {
     [".*/defaults/.*%.ya?ml"] = "yaml.ansible",

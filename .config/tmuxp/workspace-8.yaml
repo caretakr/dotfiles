@@ -1,0 +1,9 @@
+---
+##
+## Workspace 8 config
+##
+
+session_name: "workspace-8"
+windows:
+  - panes:
+      -

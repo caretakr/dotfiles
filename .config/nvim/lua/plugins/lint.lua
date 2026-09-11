@@ -5,9 +5,17 @@
 return {
   {
     "mfussenegger/nvim-lint",
-    event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+    event = {
+      "BufReadPost",
+      "BufWritePost",
+      "BufNewFile",
+    },
     opts = {
-      events = { "BufWritePost", "BufReadPost", "InsertLeave" },
+      events = {
+        "BufWritePost",
+        "BufReadPost",
+        "InsertLeave",
+      },
       linters_by_ft = {
         c = { "cppcheck" },
         css = { "stylelint" },
@@ -121,7 +129,7 @@ return {
           local linter = lint.linters[name]
 
           if not linter then
-            vim.notify("Linter not found: " .. name, { title = "nvim-lint" })
+            vim.notify("Linter not found: " .. name, { title = "nvim-lint" }, vim.log.levels.ERROR)
           end
 
           return linter and not (type(linter) == "table" and linter.enabled and not linter.enabled(ctx))
