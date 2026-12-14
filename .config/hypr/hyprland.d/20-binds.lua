@@ -26,19 +26,10 @@ hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("$HOME/.scripts/hypr/scratchpadr
 hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("$HOME/.scripts/hypr/powerrc --popup"))
 
 -- Start clipboard menu
-hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("$HOME/.scripts/hypr/clipboardrc --popup"))
-
--- Start Discord
-hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("$HOME/.scripts/hypr/discordrc"))
+hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.scripts/hypr/clipboardrc --popup"))
 
 -- Start keychain
 hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("$HOME/.scripts/hypr/keychainrc"))
-
--- Start Cherry Studio
-hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.scripts/hypr/cherrystudiorc"))
-
--- Start Telegram
-hl.bind("SUPER + ALT + T", hl.dsp.exec_cmd("$HOME/.scripts/hypr/telegramrc"))
 
 -- require() paths resolve against the directory of the main config
 -- (~/.config/hypr), not against this file.
