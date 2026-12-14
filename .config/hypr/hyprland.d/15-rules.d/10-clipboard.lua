@@ -3,11 +3,11 @@
 --
 
 hl.window_rule({
-    match = { class = "(alacritty.clipboard)" },
+    match = { class = "(foot.clipboard)" },
     workspace = "special:clipboard silent",
 })
 
 hl.window_rule({
-    match = { class = "(alacritty.clipboard)" },
+    match = { class = "(foot.clipboard)" },
     no_anim = true,
 })

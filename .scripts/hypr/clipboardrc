@@ -24,18 +24,15 @@ main() {
   _popup() {
     hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("clipboard")'
 
-    if ! hyprctl clients -j | jq -e '.[] | select(.class == "alacritty.clipboard")' > /dev/null 2>&1; then
-    systemd-run --user \
+    if ! hyprctl clients -j | jq -e '.[] | select(.class == "foot.clipboard")' > /dev/null 2>&1; then
+      systemd-run --user \
         --nice=15 \
         --slice="clipboard" \
         --unit="clipboard-$(uuidgen)" \
-        alacritty \
-        --class 'alacritty.clipboard' \
-        --option 'font.normal.family=FiraCode Nerd Font' \
-        --option 'font.size=24' \
-        --option 'window.padding.x=12' \
-        --option 'window.padding.y=12' \
-        --command "$HOME/.scripts/hypr/clipboardrc"
+        /usr/bin/foot \
+        --app-id='foot.clipboard' \
+        --font='FiraCode Nerd Font:size=24' \
+        -e "$HOME/.scripts/hypr/clipboardrc"
     fi
   }
 
