@@ -46,6 +46,12 @@ hl.on("window.title", function(window)
     hl.dispatch(hl.dsp.window.center({ window = selector }))
     hl.dispatch(hl.dsp.window.pin({ window = selector, action = "on" }))
 
+    -- dim_around draws a black rect over the whole monitor before the window is
+    -- rendered (Renderer.cpp:621), so everything else on that monitor is
+    -- darkened while the popup is open. The alpha is decoration:dim_around,
+    -- which this tree leaves at its 0.4 default.
+    hl.dispatch(hl.dsp.window.set_prop({ window = selector, prop = "dim_around", value = "1" }))
+
     -- stay_focused is what the keychain rules set, and it is applied here the
     -- same way, with one difference worth knowing: in 0.56 and 0.57 nothing in
     -- the focus path reads it. The only consumers are the selector engine
