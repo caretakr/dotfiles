@@ -1,0 +1,9 @@
+---
+##
+## Workspace 1 config
+##
+
+session_name: "workspace-1"
+windows:
+  - panes:
+      -

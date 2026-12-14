@@ -9,7 +9,7 @@ Slice=tmux-%i.slice
 Type=forking
 ExecStart=/usr/bin/tmuxp load -d -S %t/tmux-%i %E/tmuxp/%i.yaml
 ExecStop=/usr/bin/tmux -S %t tmux-%i kill-server
-Nice=10
+Nice=15
 
 [Install]
 WantedBy=wayland-session.target

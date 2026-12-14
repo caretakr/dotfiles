@@ -1,5 +1,6 @@
 {
   "battery": {
+    "design-capacity": true,
     "states": {
       "good-90": 90,
       "good-80": 80,

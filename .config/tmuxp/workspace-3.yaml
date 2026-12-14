@@ -1,0 +1,9 @@
+---
+##
+## Workspace 3 config
+##
+
+session_name: "workspace-3"
+windows:
+  - panes:
+      -

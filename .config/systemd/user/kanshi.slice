@@ -1,4 +1,8 @@
 [Slice]
+IOWeight=3750
+StartupIOWeight=3750
 MemorySwapMax=0
+StartupMemorySwapMax=0
 MemoryZSwapMax=0
+StartupMemoryZSwapMax=0
 ManagedOOMPreference=avoid

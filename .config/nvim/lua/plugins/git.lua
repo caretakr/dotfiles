@@ -4,7 +4,11 @@
 
 return {
   "lewis6991/gitsigns.nvim",
-  event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+  event = {
+    "BufReadPost",
+    "BufWritePost",
+    "BufNewFile",
+  },
   opts = {
     signs = {
       add = { text = "│" },
@@ -26,12 +30,18 @@ return {
       local gitsigns = package.loaded.gitsigns
 
       local function map(mode, l, r, desc)
-        vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
+        vim.keymap.set(mode, l, r, {
+          buffer = buffer,
+          desc = desc,
+        })
       end
 
       map("n", "]h", function()
         if vim.wo.diff then
-          vim.cmd.normal({ "]c", bang = true })
+          vim.cmd.normal({
+            "]c",
+            bang = true,
+          })
         else
           gitsigns.nav_hunk("next")
         end
@@ -39,7 +49,10 @@ return {
 
       map("n", "[h", function()
         if vim.wo.diff then
-          vim.cmd.normal({ "[c", bang = true })
+          vim.cmd.normal({
+            "[c",
+            bang = true,
+          })
         else
           gitsigns.nav_hunk("prev")
         end
@@ -53,8 +66,16 @@ return {
         gitsigns.nav_hunk("first")
       end, "First Hunk")
 
-      map({ "n", "v" }, "<leader>ghs", ":Gitsigns stage_hunk<CR>", "Stage Hunk")
-      map({ "n", "v" }, "<leader>ghr", ":Gitsigns reset_hunk<CR>", "Reset Hunk")
+      map({
+        "n",
+        "x",
+      }, "<leader>ghs", ":Gitsigns stage_hunk<CR>", "Stage Hunk")
+
+      map({
+        "n",
+        "x",
+      }, "<leader>ghr", ":Gitsigns reset_hunk<CR>", "Reset Hunk")
+
       map("n", "<leader>ghS", gitsigns.stage_buffer, "Stage Buffer")
       map("n", "<leader>ghu", gitsigns.undo_stage_hunk, "Undo Stage Hunk")
       map("n", "<leader>ghR", gitsigns.reset_buffer, "Reset Buffer")
@@ -74,7 +95,10 @@ return {
         gitsigns.diffthis("~")
       end, "Diff This ~")
 
-      map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "GitSigns Select Hunk")
+      map({
+        "o",
+        "x",
+      }, "ih", ":<C-U>Gitsigns select_hunk<CR>", "GitSigns Select Hunk")
     end,
   },
 }

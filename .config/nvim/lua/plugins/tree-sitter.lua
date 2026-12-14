@@ -1,0 +1,277 @@
+--
+-- Treesitter config
+--
+
+return {
+  -- {
+  --   "nvim-treesitter/nvim-treesitter",
+  --   branch = "main",
+  --   version = false,
+  --   build = function()
+  --     local treesitter = require("nvim-treesitter")
+  --     local utils = require("core.utils.tree-sitter")
+  --
+  --     if not treesitter.get_installed then
+  --       vim.notify(
+  --         "Please restart Neovim and run :TSUpdate to use `nvim-treesitter` **main** branch",
+  --         vim.log.levels.ERROR
+  --       )
+  --     end
+  --
+  --     utils.build(function()
+  --       treesitter.update(nil, { summary = true })
+  --     end)
+  --   end,
+  --   event = {
+  --     "BufReadPost",
+  --     "BufWritePost",
+  --     "BufNewFile",
+  --     "VeryLazy",
+  --   },
+  --   cmd = {
+  --     "TSUpdate",
+  --     "TSInstall",
+  --     "TSLog",
+  --     "TSUninstall",
+  --   },
+  --   opts = {
+  --     indent = {
+  --       enable = false,
+  --     },
+  --     highlight = {
+  --       enable = true,
+  --       additional_vim_regex_highlighting = false,
+  --     },
+  --     -- folds = {
+  --     --   enable = true,
+  --     -- },
+  --     ensure_installed = {
+  --       "angular",
+  --       "bash",
+  --       "c",
+  --       "comment",
+  --       "cpp",
+  --       "css",
+  --       "csv",
+  --       "diff",
+  --       "dockerfile",
+  --       "gitattributes",
+  --       "gitignore",
+  --       "go",
+  --       "gomod",
+  --       "gosum",
+  --       "gowork",
+  --       "graphql",
+  --       "hcl",
+  --       "helm",
+  --       "html",
+  --       "java",
+  --       "javadoc",
+  --       "javascript",
+  --       "jq",
+  --       "jsdoc",
+  --       "json",
+  --       "json5",
+  --       "lua",
+  --       "luadoc",
+  --       "luap",
+  --       "markdown",
+  --       "markdown_inline",
+  --       "ninja",
+  --       "printf",
+  --       "prisma",
+  --       "python",
+  --       "query",
+  --       "regex",
+  --       "ron",
+  --       "rst",
+  --       "rust",
+  --       "scss",
+  --       "sql",
+  --       "terraform",
+  --       "toml",
+  --       "tsx",
+  --       "typescript",
+  --       "vim",
+  --       "vimdoc",
+  --       "xml",
+  --       "yaml",
+  --       "zsh",
+  --     },
+  --   },
+  --   config = function(_, opts)
+  --     local treesitter = require("nvim-treesitter")
+  --     local utils = require("core.utils.tree-sitter")
+  --
+  --     if not treesitter.get_installed then
+  --       vim.notify("Please use `:Lazy` and update `nvim-treesitter`", vim.log.levels.ERROR)
+  --
+  --       return
+  --     elseif type(opts.ensure_installed) ~= "table" then
+  --       vim.notify("`nvim-treesitter` opts.ensure_installed must be a table", vim.log.levels.ERROR)
+  --
+  --       return
+  --     end
+  --
+  --     treesitter.setup(opts)
+  --
+  --     -- Initialize the installed languages
+  --     utils.get_installed(true)
+  --
+  --     local install = vim.tbl_filter(function(lang)
+  --       return not utils.have(lang)
+  --     end, opts.ensure_installed or {})
+  --
+  --     if #install > 0 then
+  --       utils.build(function()
+  --         treesitter.install(install, { summary = true }):await(function()
+  --           utils.get_installed(true) -- refresh the installed langs
+  --         end)
+  --       end)
+  --     end
+  --
+  --     vim.api.nvim_create_autocmd("FileType", {
+  --       group = vim.api.nvim_create_augroup("treesitter_config", { clear = true }),
+  --       callback = function(ev)
+  --         local ft, lang = ev.match, vim.treesitter.language.get_lang(ev.match)
+  --
+  --         if not utils.have(ft) then
+  --           return
+  --         end
+  --
+  --         local function enabled(feat, query)
+  --           local f = opts[feat] or {}
+  --
+  --           return f.enable ~= false
+  --             and not (type(f.disable) == "table" and vim.tbl_contains(f.disable, lang))
+  --             and utils.have(ft, query)
+  --         end
+  --
+  --         if enabled("highlight", "highlights") then
+  --           pcall(vim.treesitter.start, ev.buf)
+  --         end
+  --
+  --         if enabled("indent", "indents") then
+  --           vim.bo[ev.buf].indentexpr = "v:lua.utils.tree-sitter.indentexpr()"
+  --         end
+  --
+  --         -- if enabled("folds", "folds") then
+  --         --   vim.bo[ev.buf].foldmethod = "expr"
+  --         --   vim.bo[ev.buf].foldexpr = "v:lua.utils.tree-sitter.foldexpr()"
+  --         -- end
+  --       end,
+  --     })
+  --   end,
+  --   {
+  --     "nvim-treesitter/nvim-treesitter-context",
+  --     event = "VeryLazy",
+  --     opts = {
+  --       mode = "cursor",
+  --       separator = "─",
+  --     },
+  --   },
+  --   {
+  --     "nvim-treesitter/nvim-treesitter-textobjects",
+  --     branch = "main",
+  --     event = "VeryLazy",
+  --     opts = {
+  --       move = {
+  --         enable = true,
+  --         set_jumps = true, -- whether to set jumps in the jumplist
+  --         keys = {
+  --           goto_next_start = {
+  --             ["]f"] = "@function.outer",
+  --             ["]c"] = "@class.outer",
+  --             ["]a"] = "@parameter.inner",
+  --           },
+  --           goto_next_end = {
+  --             ["]F"] = "@function.outer",
+  --             ["]C"] = "@class.outer",
+  --             ["]A"] = "@parameter.inner",
+  --           },
+  --           goto_previous_start = {
+  --             ["[f"] = "@function.outer",
+  --             ["[c"] = "@class.outer",
+  --             ["[a"] = "@parameter.inner",
+  --           },
+  --           goto_previous_end = {
+  --             ["[F"] = "@function.outer",
+  --             ["[C"] = "@class.outer",
+  --             ["[A"] = "@parameter.inner",
+  --           },
+  --         },
+  --       },
+  --     },
+  --     config = function(_, opts)
+  --       local textobjects = require("nvim-treesitter-textobjects")
+  --
+  --       if not textobjects.setup then
+  --         vim.notify("Please use `:Lazy` and update `nvim-treesitter`", vim.log.levels.ERROR)
+  --
+  --         return
+  --       end
+  --
+  --       textobjects.setup(opts)
+  --
+  --       local function attach(buf)
+  --         local ft = vim.bo[buf].filetype
+  --         local utils = require("core.utils.tree-sitter")
+  --
+  --         if not (vim.tbl_get(opts, "move", "enable") and utils.have(ft, "textobjects")) then
+  --           return
+  --         end
+  --
+  --         local moves = vim.tbl_get(opts, "move", "keys") or {}
+  --
+  --         for method, keymaps in pairs(moves) do
+  --           for key, query in pairs(keymaps) do
+  --             local queries = type(query) == "table" and query or { query }
+  --             local parts = {}
+  --
+  --             for _, q in ipairs(queries) do
+  --               local part = q:gsub("@", ""):gsub("%..*", "")
+  --
+  --               part = part:sub(1, 1):upper() .. part:sub(2)
+  --
+  --               table.insert(parts, part)
+  --             end
+  --
+  --             local desc = table.concat(parts, " or ")
+  --
+  --             desc = (key:sub(1, 1) == "[" and "Prev " or "Next ") .. desc
+  --             desc = desc .. (key:sub(2, 2) == key:sub(2, 2):upper() and " End" or " Start")
+  --
+  --             if not (vim.wo.diff and key:find("[cC]")) then
+  --               vim.keymap.set({ "n", "x", "o" }, key, function()
+  --                 require("nvim-treesitter-textobjects.move")[method](query, "textobjects")
+  --               end, {
+  --                 buffer = buf,
+  --                 desc = desc,
+  --                 silent = true,
+  --               })
+  --             end
+  --           end
+  --         end
+  --       end
+  --
+  --       vim.api.nvim_create_autocmd("FileType", {
+  --         group = vim.api.nvim_create_augroup("caretakr_treesitter_textobjects", { clear = true }),
+  --         callback = function(ev)
+  --           attach(ev.buf)
+  --         end,
+  --       })
+  --
+  --       vim.tbl_map(attach, vim.api.nvim_list_bufs())
+  --     end,
+  --   },
+  --   {
+  --     "windwp/nvim-ts-autotag",
+  --     event = {
+  --       "BufReadPost",
+  --       "BufWritePost",
+  --       "BufNewFile",
+  --     },
+  --     opts = {},
+  --   },
+  -- },
+}

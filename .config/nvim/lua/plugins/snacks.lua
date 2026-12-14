@@ -5,8 +5,8 @@
 return {
   {
     "folke/snacks.nvim",
-    priority = 1000,
     lazy = false,
+    priority = 1000,
     keys = function()
       local snacks = require("snacks")
 
@@ -252,6 +252,16 @@ return {
           desc = "Grep",
         },
         {
+          "<leader>sG",
+          function()
+            snacks.picker.grep({
+              hidden = true,
+              ignored = true,
+            })
+          end,
+          desc = "Grep",
+        },
+        {
           "<leader>sh",
           function()
             snacks.picker.help()
@@ -411,31 +421,51 @@ return {
       }
     end,
     opts = {
-      bigfile = {
-        enabled = true,
-      },
-      dim = {
-        enabled = true,
-      },
+      bigfile = {},
       dashboard = {
         sections = {
-          { section = "keys", gap = 1, padding = 1 },
-          { section = "startup" },
-        },
-      },
-      explorer = {
-        enabled = true,
-      },
-      indent = {
-        animate = {
-          enabled = false,
-        },
-        chunk = {
-          -- enabled = true,
-          char = {
-            corner_top = "╭",
-            corner_bottom = "╰",
+          {
+            section = "keys",
+            pane = 1,
+            gap = 1,
+            padding = 1,
           },
+          {
+            section = "startup",
+            pane = 1,
+          },
+          {
+            -- icon = " ",
+            title = "Recent Files",
+            section = "recent_files",
+            pane = 2,
+            indent = 2,
+            padding = 1,
+            cwd = true,
+          },
+          -- {
+          --   -- icon = " ",
+          --   title = "Git Status",
+          --   section = "terminal",
+          --   pane = 2,
+          --   cmd = "git -c color.status=always status -bs --renames | awk 'length > 56 { $0 = substr($0,1,53) \"...\" substr($0,length-9); print } length <= 56 { print }'",
+          --   indent = 2,
+          --   padding = 1,
+          -- },
+        },
+      },
+      explorer = {},
+      indent = {
+        indent = {
+          only_scope = true,
+        },
+      },
+      input = {},
+      notifier = {
+        top_down = false,
+        margin = {
+          bottom = 1,
+          right = 2,
         },
       },
       picker = {
@@ -467,53 +497,46 @@ return {
           },
         },
       },
-      input = {
-        enabled = true,
-      },
-      notifier = {
-        enabled = true,
-        top_down = false,
-        margin = {
-          bottom = 1,
-          right = 2,
-        },
-      },
-      scope = {
-        enabled = true,
-      },
-      scroll = {
-        enabled = true,
-      },
-      statuscolumn = {
-        enabled = false, -- we set this in options.lua
-      },
-      terminal = {
-        enabled = true,
-        {
-          win = { style = "terminal" },
-        },
-      },
-      toggle = {
-        enabled = true,
-      },
-      win = {
-        backdrop = false,
-      },
-      words = {
-        enabled = true,
-      },
+      quickfile = {},
+      scope = {},
+      scroll = {},
+      statuscolumn = {},
+      toggle = {},
+      words = {},
     },
     init = function()
-      ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
       local progress = vim.defaulttable()
+      -- local snacks = require("snacks")
+
+      -- vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+      --   group = vim.api.nvim_create_augroup("caretakr_snacks_explorer_startup", { clear = true }),
+      --   desc = "Start Snacks Explorer with directory",
+      --   once = true,
+      --   callback = function()
+      --     local original_win = vim.api.nvim_get_current_win()
+      --
+      --     vim.defer_fn(function()
+      --       snacks.explorer({
+      --         hidden = true,
+      --         ignored = true,
+      --       })
+      --
+      --       vim.defer_fn(function()
+      --         vim.api.nvim_set_current_win(original_win)
+      --       end, 100)
+      --     end, 200)
+      --   end,
+      -- })
+
       vim.api.nvim_create_autocmd("LspProgress", {
-        ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
         callback = function(ev)
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
-          local value = ev.data.params.value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
+          local value = ev.data.params.value
+
           if not client or type(value) ~= "table" then
             return
           end
+
           local p = progress[client.id]
 
           for i = 1, #p + 1 do
@@ -531,12 +554,14 @@ return {
             end
           end
 
-          local msg = {} ---@type string[]
+          local msg = {}
+
           progress[client.id] = vim.tbl_filter(function(v)
             return table.insert(msg, v.msg) or not v.done
           end, p)
 
           local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+
           vim.notify(table.concat(msg, "\n"), "info", {
             id = "lsp_progress",
             title = client.name,

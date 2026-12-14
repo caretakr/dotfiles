@@ -16,22 +16,78 @@ return {
         preset = "modern",
         spec = {
           {
-            mode = { "n", "v" },
-            { "<leader><tab>", group = "tabs" },
-            { "<leader>c", group = "code" },
-            { "<leader>f", group = "file/find" },
-            { "<leader>g", group = "git" },
-            { "<leader>gh", group = "hunks" },
-            { "<leader>q", group = "quit/session" },
-            { "<leader>s", group = "search" },
-            { "<leader>sn", group = "noice" },
-            { "<leader>u", group = "ui", icon = { icon = "󰙵 ", color = "cyan" } },
-            { "<leader>x", group = "diagnostics/quickfix", icon = { icon = "󱖫 ", color = "green" } },
-            { "[", group = "prev" },
-            { "]", group = "next" },
-            { "g", group = "goto" },
-            { "gs", group = "surround" },
-            { "z", group = "fold" },
+            mode = {
+              "n",
+              "x",
+            },
+            {
+              "<leader><tab>",
+              group = "tabs",
+            },
+            {
+              "<leader>c",
+              group = "code",
+            },
+            {
+              "<leader>d",
+              group = "debug",
+            },
+            {
+              "<leader>dp",
+              group = "profiler",
+            },
+            {
+              "<leader>f",
+              group = "file/find",
+            },
+            {
+              "<leader>g",
+              group = "git",
+            },
+            {
+              "<leader>gh",
+              group = "hunks",
+            },
+            {
+              "<leader>q",
+              group = "quit/session",
+            },
+            {
+              "<leader>s",
+              group = "search",
+            },
+            {
+              "<leader>sn",
+              group = "noice",
+            },
+            {
+              "<leader>u",
+              group = "ui",
+            },
+            {
+              "<leader>x",
+              group = "diagnostics/quickfix",
+            },
+            {
+              "[",
+              group = "prev",
+            },
+            {
+              "]",
+              group = "next",
+            },
+            {
+              "g",
+              group = "goto",
+            },
+            {
+              "gs",
+              group = "surround",
+            },
+            -- {
+            --   "z",
+            --   group = "fold",
+            -- },
             {
               "<leader>b",
               group = "buffer",
@@ -47,12 +103,15 @@ return {
                 return extras.expand.win()
               end,
             },
-            { "gx", desc = "Open with system app" },
+            {
+              "gx",
+              desc = "Open with system app",
+            },
           },
         },
         win = {
           width = 0.8,
-          row = -2,
+          row = -4,
         },
       }
     end,
@@ -68,6 +127,16 @@ return {
             })
           end,
           desc = "Local keymaps",
+        },
+        {
+          "<c-w><space>",
+          function()
+            which_key.show({
+              keys = "<c-w>",
+              loop = true,
+            })
+          end,
+          desc = "Window Hydra Mode (which-key)",
         },
       }
     end,

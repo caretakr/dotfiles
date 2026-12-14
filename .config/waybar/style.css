@@ -29,40 +29,72 @@ window#waybar {
   background: none;
 }
 
-window#waybar.hyprland > box {
-  margin-top: 10px;
+window#waybar.top > box {
+  margin-top: 12px;
   margin-right: 24px;
   margin-left: 24px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-window#waybar.hyprland box.modules-left > widget > *,
-window#waybar.hyprland box.modules-center > widget > *,
-window#waybar.hyprland box.modules-right > widget > * {
-  background: rgba(30, 30, 46, 1);
+window#waybar.top box.modules-left > widget > *,
+window#waybar.top box.modules-center > widget > *,
+window#waybar.top box.modules-right > widget > * {
+  background: rgba(30, 30, 46, 0.9);
 }
 
-window#waybar.hyprland box.modules-left > widget > *,
-window#waybar.hyprland box.modules-center > widget > *,
-window#waybar.hyprland box.modules-right > widget > #tray {
+window#waybar.top box.modules-left > widget > *,
+window#waybar.top box.modules-center > widget > *,
+window#waybar.top box.modules-right > widget > #tray {
   border-radius: 4px;
 }
 
-window#waybar.hyprland box.modules-right > widget > #tray {
+window#waybar.top box.modules-right > widget > #tray {
   margin-right: 4px;
 }
 
-window#waybar.hyprland box.modules-right > widget > #wireplumber {
+window#waybar.top box.modules-right > widget > #wireplumber {
   margin-left: 4px;
   padding-right: 8px;
 
   border-radius: 4px 0 0 4px;
 }
 
-window#waybar.hyprland box.modules-right > widget > #battery {
+window#waybar.top box.modules-right > widget > #battery {
   padding-right: 8px;
   border-radius: 0 4px 4px 0;
 }
+
+window#waybar.left > box {
+  margin-left: 24px;
+}
+
+window#waybar.left box.modules-left > widget > *,
+window#waybar.left box.modules-center > widget > *,
+window#waybar.left box.modules-right > widget > * {
+  background: rgba(30, 30, 46, 1);
+}
+
+window#waybar.left box.modules-left > widget > *,
+window#waybar.left box.modules-center > widget > *,
+window#waybar.left box.modules-right > widget > #tray {
+  border-radius: 4px;
+}
+
+/* window#waybar.left box.modules-right > widget > #tray { */
+/*   margin-right: 4px; */
+/* } */
+/**/
+/* window#waybar.left box.modules-right > widget > #wireplumber { */
+/*   margin-left: 4px; */
+/*   padding-right: 8px; */
+/**/
+/*   border-radius: 4px 0 0 4px; */
+/* } */
+/**/
+/* window#waybar.left box.modules-right > widget > #battery { */
+/*   padding-right: 8px; */
+/*   border-radius: 0 4px 4px 0; */
+/* } */
 
 window#waybar widget button {
   border: none;

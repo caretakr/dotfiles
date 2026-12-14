@@ -1,0 +1,19 @@
+#!/bin/bash
+
+##
+## Keychain
+##
+
+main() {
+  hyprctl dispatch -- togglespecialworkspace cherry-studio
+
+  if ! hyprctl clients -j | jq -e '.[] | select(.class == "CherryStudio")' > /dev/null 2>&1; then
+    systemd-run --user \
+      --nice=15 \
+      --slice="cherry-studio" \
+      --unit="cherry-studio-$(uuidgen)" \
+      cherry-studio
+  fi
+}
+
+main "$@"

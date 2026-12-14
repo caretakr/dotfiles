@@ -1,0 +1,8 @@
+#!/bin/sh
+
+#
+# Java startup
+#
+
+export _JAVA_AWT_WM_NONREPARENTING=1
+export _JAVA_OPTIONS='-Dawt.toolkit.name=WLToolkit -Dawt.useSystemAAFontSettings=on -Dglass.gtk.uiScale=1.333333'

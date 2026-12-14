@@ -1,0 +1,18 @@
+{
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 32,
+    "icon-theme": "Numix-Circle",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "app_ids-mapping": {
+      "firefoxdeveloperedition": "firefox-developer-edition",
+    },
+    "rewrite": {
+      "Firefox Web Browser": "Firefox",
+      "class<*.scratchpad>": "Scratchpad",
+      ".*(steam_app_[0-9]+).*": "Game",
+    },
+  },
+}

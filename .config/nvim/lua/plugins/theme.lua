@@ -6,75 +6,157 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    version = false, -- blink_cmp integration not exists on last release
-    lazy = false,
-    priority = 1000,
     opts = function()
       local utils = require("core.utils")
+      local C = require("catppuccin.palettes").get_palette()
 
       return {
-        -- transparent_background = true,
+        transparent_background = true,
+        float = {
+          transparent = true,
+        },
+        lsp_styles = {
+          virtual_text = {
+            errors = { "italic" },
+            hints = { "italic" },
+            warnings = { "italic" },
+            information = { "italic" },
+          },
+          underlines = {
+            errors = { "undercurl" },
+            hints = { "undercurl" },
+            warnings = { "undercurl" },
+            information = { "undercurl" },
+          },
+          inlay_hints = {
+            background = true,
+          },
+        },
+        no_underline = true,
         integrations = {
+          barbar = true,
           blink_cmp = true,
-          dashboard = true,
-          fzf = true,
           gitsigns = true,
           grug_far = true,
-          lsp_trouble = true,
-          markdown = true,
-          mini = true,
-          native_lsp = {
+          mini = {
             enabled = true,
-            virtual_text = {
-              errors = { "italic" },
-              hints = { "italic" },
-              warnings = { "italic" },
-              information = { "italic" },
+          },
+          lualine = {
+            normal = {
+              a = {
+                bg = C.blue,
+                fg = C.mantle,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.blue, C.base, 0.75),
+                fg = C.text,
+              },
+              c = {
+                fg = C.text,
+              },
             },
-            underlines = {
-              errors = { "undercurl" },
-              hints = { "undercurl" },
-              warnings = { "undercurl" },
-              information = { "undercurl" },
+            insert = {
+              a = {
+                bg = C.green,
+                fg = C.base,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.green, C.base, 0.75),
+                fg = C.green,
+              },
             },
-            inlay_hints = {
-              background = true,
+            terminal = {
+              a = {
+                bg = C.green,
+                fg = C.base,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.green, C.base, 0.75),
+                fg = C.green,
+              },
+            },
+            command = {
+              a = {
+                bg = C.peach,
+                fg = C.base,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.peach, C.base, 0.75),
+                fg = C.peach,
+              },
+            },
+            visual = {
+              a = {
+                bg = C.mauve,
+                fg = C.base,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.mauve, C.base, 0.75),
+                fg = C.mauve,
+              },
+            },
+            replace = {
+              a = {
+                bg = C.red,
+                fg = C.base,
+                gui = "bold",
+              },
+              b = {
+                bg = utils.blend(C.red, C.base, 0.75),
+                fg = C.red,
+              },
+            },
+            inactive = {
+              a = {
+                fg = C.subtext0,
+                gui = "bold",
+              },
+              b = {
+                fg = C.subtext0,
+              },
+              c = {
+                fg = C.subtext0,
+              },
             },
           },
+          lsp_trouble = true,
           noice = true,
-          semantic_tokens = true,
-          snacks = true,
-          treesitter = true,
+          snacks = {
+            enabled = false,
+          },
           treesitter_context = true,
           which_key = true,
         },
         custom_highlights = function(colors)
           return {
-            BlinkCmpDoc = { bg = colors.surface0 },
-            BlinkCmpDocBorder = { bg = colors.surface0, fg = colors.surface0 },
-            BlinkCmpGhostText = { fg = colors.overlay0 },
-            BlinkCmpMenu = { bg = colors.surface0 },
-            BlinkCmpMenuBorder = { bg = "none", fg = colors.surface0 },
-            BlinkCmpSignatureHelp = { bg = colors.surface0 },
-            BlinkCmpSignatureHelpBorder = { bg = "none", fg = colors.surface0 },
+            BufferCurrent = { bg = "none", fg = colors.mauve },
             BufferInactive = { bg = "none", fg = colors.overlay0 },
-            BufferTabpageFill = { bg = colors.base },
-            BufferScrollArrow = { bg = colors.base, fg = colors.text },
+            BufferScrollArrow = { bg = "none", fg = colors.overlay0 },
+            BufferTabpageFill = { bg = "none" },
             BufferVisible = { bg = "none", fg = colors.overlay0 },
             DiagnosticVirtualTextError = {
-              bg = utils.blend(colors.red, colors.base, 0.8),
+              bg = utils.blend(colors.red, colors.base, 0.75),
               style = {},
             },
-            DiagnosticVirtualTextInfo = { fg = colors.green, style = {} },
+            DiagnosticVirtualTextHint = {
+              bg = utils.blend(colors.blue, colors.base, 0.75),
+              style = {},
+            },
+            DiagnosticVirtualTextInfo = {
+              bg = utils.blend(colors.green, colors.base, 0.75),
+              style = {},
+            },
             DiagnosticVirtualTextWarn = {
-              bg = utils.blend(colors.yellow, colors.base, 0.8),
+              bg = utils.blend(colors.yellow, colors.base, 0.75),
               style = {},
             },
-            NormalFloat = { bg = "none" },
+            Pmenu = { bg = "none" }, -- for completion transparency
             SnacksIndent = { fg = colors.surface0 },
-            SnacksIndentScope = { fg = colors.overlay0 },
-            TreesitterContext = { bg = "none" },
-            TreesitterContextLineNumber = { bg = "none" },
             TreesitterContextSeparator = { fg = colors.surface0 },
           }
         end,

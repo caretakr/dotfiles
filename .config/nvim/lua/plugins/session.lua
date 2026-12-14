@@ -1,5 +1,5 @@
 --
--- Session config
+-- Utils config
 --
 
 return {
@@ -13,6 +13,13 @@ return {
           require("persistence").load()
         end,
         desc = "Restore session",
+      },
+      {
+        "<leader>qS",
+        function()
+          require("persistence").select()
+        end,
+        desc = "Select session",
       },
       {
         "<leader>ql",
