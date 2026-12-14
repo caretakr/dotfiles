@@ -86,7 +86,7 @@ main() {
   }
 
   _popup() {
-    /usr/bin/hyprctl dispatch -- togglespecialworkspace launcher
+    /usr/bin/hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("launcher")'
 
     if ! /usr/bin/hyprctl clients -j | jq -e '.[] | select(.class == "foot.launcher")' > /dev/null 2>&1; then
       /usr/bin/hyprctl \
@@ -134,7 +134,7 @@ main() {
     done
   fi
 
-  hyprctl dispatch -- togglespecialworkspace launcher
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("launcher")'
 
   (
     ## Use the subshell to go to next tick and open outside launcher special workspace

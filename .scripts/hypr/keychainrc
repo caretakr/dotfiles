@@ -5,7 +5,7 @@
 ##
 
 main() {
-  hyprctl dispatch -- togglespecialworkspace keychain
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("keychain")'
 
   if ! hyprctl clients -j | jq -e '.[] | select(.class == "org.keepassxc.KeePassXC")' > /dev/null 2>&1; then
     systemd-run --user \

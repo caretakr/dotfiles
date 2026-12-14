@@ -5,7 +5,7 @@
 ##
 
 main() {
-  hyprctl dispatch -- togglespecialworkspace cherry-studio
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("cherry-studio")'
 
   if ! hyprctl clients -j | jq -e '.[] | select(.class == "CherryStudio")' > /dev/null 2>&1; then
     systemd-run --user \

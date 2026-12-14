@@ -22,7 +22,7 @@ main() {
   done
 
   _popup() {
-    hyprctl dispatch -- togglespecialworkspace clipboard
+    hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("clipboard")'
 
     if ! hyprctl clients -j | jq -e '.[] | select(.class == "alacritty.clipboard")' > /dev/null 2>&1; then
     systemd-run --user \

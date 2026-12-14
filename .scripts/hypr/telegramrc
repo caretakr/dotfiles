@@ -5,7 +5,7 @@
 ##
 
 main() {
-  hyprctl dispatch -- togglespecialworkspace telegram
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("telegram")'
 
   if ! hyprctl clients -j | jq -e '.[] | select(.class == "org.telegram.desktop")' > /dev/null 2>&1; then
     systemd-run --user \
