@@ -1,20 +1,45 @@
 --
 -- Blueman config
 --
--- Blueman has a class of its own, so unlike the Bitwarden popup a static rule
--- is enough: float it at the size of the clipboard and power popups.
---
--- Those two are 800x440 and 440x440 on the internal panel (1440x900 minus the
--- gaps_out of their special workspaces). 440 is the height both share; the
--- width comes from the clipboard, since the power popup is narrow on purpose
--- (three short options).
---
--- size is a CLuaConfigExpressionVec2: it takes a string ("800 440") or an
--- array of exactly two elements, never a table with x/y fields.
+-- Blueman has a class of its own, so the popup is placed by a rule the way the
+-- clipboard and keychain popups are: the workspace rule below holds the
+-- geometry (the same gaps as the clipboard), and the window rule parks the
+-- window in the special workspace before it is shown.
 
 hl.window_rule({
     match = { class = "(blueman-manager)" },
-    float = true,
-    size = { 800, 440 },
-    pin = true,
+    workspace = "special:blueman silent",
 })
+
+hl.window_rule({
+    match = { class = "(blueman-manager)" },
+    no_anim = true,
+})
+
+-- A window parked in the special workspace by the rule above is invisible until
+-- that workspace is shown, and $HOME/.scripts/hypr/bluemanrc only toggles it
+-- before starting the client -- so a launch from the launcher would stay hidden.
+-- Showing it here is what makes every launch behave like the keybind. The move
+-- is not needed: the rule already put it there.
+
+hl.on("window.open", function(window)
+    if not window or window.class ~= "blueman-manager" then
+        return
+    end
+
+    local workspace = window.workspace
+
+    if workspace and workspace.name == "special:blueman" then
+        if not workspace.visible then
+            hl.dispatch(hl.dsp.workspace.toggle_special("blueman"))
+        end
+
+        return
+    end
+
+    -- Not reached while the rule above applies; kept so a window that slipped
+    -- past it is still shown instead of parking somewhere invisible. The move
+    -- shows the special workspace on its own (Actions::moveToWorkspace calls
+    -- setSpecialWorkspace for a special target when it is not silent).
+    hl.dispatch(hl.dsp.window.move({ window = string.format("stableid:%x", window.stable_id), workspace = "special:blueman" }))
+end)

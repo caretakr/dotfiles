@@ -1,0 +1,19 @@
+#!/bin/bash
+
+##
+## Blueman script
+##
+
+main() {
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("blueman")'
+
+  if ! hyprctl clients -j | jq -e '.[] | select(.class == "blueman-manager")' > /dev/null 2>&1; then
+    systemd-run --user \
+      --nice=15 \
+      --slice="blueman" \
+      --unit="blueman-$(uuidgen)" \
+      blueman-manager
+  fi
+}
+
+main "$@"
