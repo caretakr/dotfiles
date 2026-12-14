@@ -1,0 +1,15 @@
+--
+-- Bitwarden config
+--
+
+-- The hyprlang line was
+--     windowrule = match:tag float, match:class (LibreWolf)
+-- which does nothing: "match:tag float" is not a rule name, so Hyprland logged
+-- an unknown-rule error and skipped the line. Left inert here to keep the
+-- current behaviour. If the intent was "tag LibreWolf as float, then let the
+-- `float on, match:tag float` rule pick it up", the replacement is:
+--
+-- hl.window_rule({
+--     match = { class = "(LibreWolf)" },
+--     tag = "float",
+-- })

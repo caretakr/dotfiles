@@ -48,18 +48,15 @@
 !.config/hypr
 
 !.config/hypr/hypridle.conf
-!.config/hypr/hyprland.conf
+!.config/hypr/hyprland.lua
 
-!.config/hypr/hyprland.conf.d
-!.config/hypr/hyprland.conf.d/**/*.conf
-!.config/hypr/hyprland.conf.d/**/*.conf.d
+!.config/hypr/hyprland.d
+!.config/hypr/hyprland.d/**/*.lua
+!.config/hypr/hyprland.d/**/*.d
 
 !.config/hypr/hyprlock.conf
 !.config/hypr/hyprpaper.conf
 !.config/hypr/hyprsunset.conf
-
-!.config/hypr/hyprland.d
-!.config/hypr/hyprland.d/**/*.conf
 
 !.config/kanshi
 !.config/kanshi/config
