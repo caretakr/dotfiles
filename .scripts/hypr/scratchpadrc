@@ -27,7 +27,7 @@ main() {
     done
   fi
 
-  /usr/bin/hyprctl dispatch -- togglespecialworkspace scratchpad
+  /usr/bin/hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("scratchpad")'
 
   if ! hyprctl clients -j | jq -e '.[] | select(.class == "'"$class_name"'")' > /dev/null 2>&1; then
     command="new-session -s $session_name"

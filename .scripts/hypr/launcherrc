@@ -86,19 +86,17 @@ main() {
   }
 
   _popup() {
-    /usr/bin/hyprctl dispatch -- togglespecialworkspace launcher
+    /usr/bin/hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("launcher")'
 
     if ! /usr/bin/hyprctl clients -j | jq -e '.[] | select(.class == "foot.launcher")' > /dev/null 2>&1; then
-      /usr/bin/hyprctl \
-        dispatch \
-        exec \
-        '[tag -float]' \
-        " \
-          /usr/bin/foot \
-          --app-id='foot.launcher' \
-          --override='font=FiraCode Nerd Font:size=24' \
-          -e $HOME/.scripts/hypr/launcherrc \
-        "
+      systemd-run --user \
+        --nice=15 \
+        --slice="launcher" \
+        --unit="launcher-$(uuidgen)" \
+        /usr/bin/foot \
+        --app-id='foot.launcher' \
+        --override='font=FiraCode Nerd Font:size=24' \
+        -e "$HOME/.scripts/hypr/launcherrc"
     fi
   }
 
@@ -134,7 +132,7 @@ main() {
     done
   fi
 
-  hyprctl dispatch -- togglespecialworkspace launcher
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("launcher")'
 
   (
     ## Use the subshell to go to next tick and open outside launcher special workspace
