@@ -31,6 +31,9 @@ hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.scripts/hypr/clipboardrc --po
 -- Start keychain
 hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("$HOME/.scripts/hypr/keychainrc"))
 
+-- Start bluetooth manager
+hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("blueman-manager"))
+
 -- require() paths resolve against the directory of the main config
 -- (~/.config/hypr), not against this file.
 require("./hyprland.d/20-binds.d/*.lua")
