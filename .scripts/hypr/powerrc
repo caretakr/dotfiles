@@ -37,8 +37,8 @@ main() {
         --unit="power-$(uuidgen)" \
         foot \
         --class 'foot.power' \
-        --option 'font.size=24' \
-        --command "$HOME/.scripts/hypr/powerrc"
+        --override 'font.size=24' \
+        "$HOME/.scripts/hypr/powerrc"
     fi
   }
 
