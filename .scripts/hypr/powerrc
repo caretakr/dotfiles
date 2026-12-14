@@ -37,7 +37,7 @@ main() {
         --unit="power-$(uuidgen)" \
         foot \
         --class 'foot.power' \
-        --override 'font.size=24' \
+        --font 'FiraCode Nerd Font:size=24' \
         "$HOME/.scripts/hypr/powerrc"
     fi
   }
