@@ -31,7 +31,10 @@ main() {
         --unit="clipboard-$(uuidgen)" \
         alacritty \
         --class 'alacritty.clipboard' \
+        --option 'font.normal.family=FiraCode Nerd Font' \
         --option 'font.size=24' \
+        --option 'window.padding.x=12' \
+        --option 'window.padding.y=12' \
         --command "$HOME/.scripts/hypr/clipboardrc"
     fi
   }
