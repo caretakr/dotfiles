@@ -33,6 +33,9 @@ hl.on("window.title", function(window)
     -- the Lua field is the integer, hence the format call.
     local selector = string.format("stableid:%x", window.stable_id)
 
+    -- Order matters: center() refuses a tiled window and positions the window
+    -- using its goal size, so float and resize have to land first.
     hl.dispatch(hl.dsp.window.float({ window = selector, action = "on" }))
     hl.dispatch(hl.dsp.window.resize({ window = selector, x = BITWARDEN_SIZE.x, y = BITWARDEN_SIZE.y }))
+    hl.dispatch(hl.dsp.window.center({ window = selector }))
 end)
