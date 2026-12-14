@@ -19,17 +19,13 @@ main() {
 
   case "$switch" in
     on)
-      /usr/bin/hyprctl \
-        keyword \
-        monitor \
-        "desc:Sharp Corporation 0x14F9, disable"
+      /usr/bin/hyprctl eval \
+        'hl.monitor({ output = "desc:Sharp Corporation 0x14F9", disabled = true })'
 
       $HOME/.scripts/hypr/hyprlockrc ;;
     off)
-      /usr/bin/hyprctl \
-        keyword \
-        monitor \
-        "desc:Sharp Corporation 0x14F9, 1920x1200@59.95Hz, 0x0, 1.25" ;;
+      /usr/bin/hyprctl eval \
+        'hl.monitor({ output = "desc:Sharp Corporation 0x14F9", mode = "1920x1200@59.95Hz", position = "0x0", scale = "1.25" })' ;;
   esac
 }
 
