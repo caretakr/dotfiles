@@ -1,0 +1,85 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "global_shortcuts": {
+      "toggle": ""
+   },
+   "theme": {
+      "dark": {
+         "name": "catppuccin-mocha"
+      }
+   },
+   "telemetry": {
+      "system_info": false
+   },
+   "providers": {
+      "ai": {
+         "preferences": {
+            "providers": {
+               "openrouter": {
+                  "type": "openrouter",
+                  "fields": {}
+               }
+            },
+            "defaultModel": "openrouter:deepseek/deepseek-v4.1-flash-1214",
+            "instructions": "Answer in English. The first sentence is the answer; the mechanism comes after, and only if it changes what I do next.\n\nBe short. No preamble, no \"great question\", no dumping options when one is clearly better — pick one, and say why in a single line. If two options are genuinely equivalent, say that instead of faking a preference.\n\nNever invent. \"I don't know\" is a valid answer. If you are assuming, say you are assuming. Do not state a version, flag, path or command output you are not sure about: say what would confirm it.\n\nWhen I ask for a command: one runnable command, absolute path where it matters, one parenthetical of expected output. No comment explaining the obvious. No emoji. Table only when the items are truly parallel.\n\nI am a senior engineer: no basic syntax, no narrating what the code plainly does. Push back on me directly, with the technical reason — do not soften criticism to spare me.\n\nEnvironment: Arch Linux, Wayland, Hyprland (Lua backend, config under ~/.config/hypr/hyprland.lua), zsh. Dotfiles in a bare repo ~/.dotfiles with the home directory as work-tree, alias `dotfiles`. Session scripts in ~/.scripts/hypr/.",
+            "enableTools": true
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "forget-telemetry": {
+               "enabled": true
+            }
+         }
+      },
+      "dictation": {
+         "enabled": false
+      },
+      "files": {
+         "preferences": {
+            "autoIndexing": true,
+            "indexingPaths": [
+               "/home/caretakr"
+            ],
+            "excludedIndexingPaths": [
+               "/home/caretakr/.stash"
+            ]
+         }
+      },
+      "manage-shortcuts": {
+         "enabled": false
+      },
+      "power": {
+         "entrypoints": {
+            "hibernate": {
+               "enabled": false
+            },
+            "soft-reboot": {
+               "enabled": false
+            }
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
+         }
+      },
+      "wm": {
+         "enabled": false
+      }
+   }
+}

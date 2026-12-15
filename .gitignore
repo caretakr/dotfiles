@@ -166,6 +166,9 @@
 !.config/tmuxp
 !.config/tmuxp/**/*
 
+!.config/vicinae
+!.config/vicinae/settings.json
+
 !.config/waybar
 !.config/waybar/style.css
 !.config/waybar/top.jsonc
