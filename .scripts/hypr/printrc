@@ -34,7 +34,7 @@ main() {
 
         ;;
       window)
-        area=$(/usr/bin/swaymsg -t get_tree | jq -r '.. | select(.pid? and .visible?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | slurp)
+        area=$(/usr/bin/hyprctl clients -j | jq -r '.[] | select(.mapped) | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp)
 
         /usr/bin/grim -g "$area" "$destination"
 
