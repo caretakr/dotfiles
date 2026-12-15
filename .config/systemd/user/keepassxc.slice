@@ -1,3 +1,4 @@
 [Slice]
+CPUWeight=1500
 IOWeight=2500
 StartupIOWeight=2500

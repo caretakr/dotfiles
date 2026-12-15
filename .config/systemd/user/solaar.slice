@@ -1,4 +1,5 @@
 [Slice]
+CPUWeight=500
 IOWeight=3750
 StartupIOWeight=3750
 MemorySwapMax=0

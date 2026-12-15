@@ -1,4 +1,7 @@
 [Slice]
+CPUWeight=5000
+MemoryMin=256M
+MemoryLow=512M
 IOWeight=5000
 StartupIOWeight=5000
 MemorySwapMax=0
