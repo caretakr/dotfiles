@@ -13,12 +13,9 @@ if command -v /usr/bin/dbus-update-activation-environment >/dev/null 2>&1; then
     ELECTRON_OZONE_PLATFORM_HINT \
     ELECTRON_TRASH \
     EMAIL \
-    FTP_PROXY ftp_proxy \
     GDK_BACKEND \
     GOPATH \
     GPG_TTY \
-    HTTP_PROXY http_proxy \
-    HTTPS_PROXY https_proxy \
     HYPRCURSOR_SIZE \
     HYPRCURSOR_THEME \
     _JAVA_AWT_WM_NONREPARENTING \
@@ -29,7 +26,6 @@ if command -v /usr/bin/dbus-update-activation-environment >/dev/null 2>&1; then
     LUAROCKS_HOME \
     MOZ_ENABLE_WAYLAND \
     MOZ_USE_XINPUT2 \
-    NO_PROXY no_proxy \
     NPM_HOME \
     npm_config_prefix \
     PAGER \
@@ -41,7 +37,6 @@ if command -v /usr/bin/dbus-update-activation-environment >/dev/null 2>&1; then
     QT_QPA_PLATFORMTHEME \
     QT_STYLE_OVERRIDE \
     QT_WAYLAND_DISABLE_WINDOWDECORATION \
-    RSYNC_PROXY rsync_proxy \
     SDL_VIDEODRIVER \
     SSH_AGENT_PID \
     SSH_AUTH_SOCK \

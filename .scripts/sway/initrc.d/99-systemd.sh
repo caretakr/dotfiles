@@ -8,23 +8,18 @@ if command -v /usr/bin/dbus-update-activation-environment >/dev/null 2>&1; then
   /usr/bin/dbus-update-activation-environment --systemd \
     ELECTRON_TRASH \
     EMAIL \
-    FTP_PROXY ftp_proxy \
     GDK_BACKEND \
     GPG_TTY \
-    HTTP_PROXY http_proxy \
-    HTTPS_PROXY https_proxy \
    _JAVA_AWT_WM_NONREPARENTING \
    _JAVA_OPTIONS \
     LANG \
     MOZ_ENABLE_WAYLAND \
     MOZ_USE_XINPUT2 \
-    NO_PROXY no_proxy \
     QT_AUTO_SCREEN_SCALE_FACTOR \
     QT_ENABLE_HIGHDPI_SCALING \
     QT_QPA_PLATFORM \
     QT_WAYLAND_DISABLE_WINDOWDECORATION \
     QT_STYLE_OVERRIDE \
-    RSYNC_PROXY rsync_proxy \
     SSH_AUTH_SOCK \
     TZ \
     WOBSOCK \
