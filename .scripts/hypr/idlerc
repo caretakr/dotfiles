@@ -1,0 +1,174 @@
+#!/bin/sh
+
+##
+## Hypridle event handler
+##
+## Hypridle runs every command through `/bin/sh -c` (spawn() in Hypridle.cpp),
+## so `$HOME` in hypridle.conf arrives already expanded.
+##
+## State lives in $XDG_RUNTIME_DIR/hypridlerc and is per-session on purpose:
+## a dirty record from a previous boot must not decide what today's brightness
+## should be.
+##
+
+_STATE_DIR_DEFAULT="${XDG_RUNTIME_DIR:-/tmp}/hypridlerc"
+
+_state_dir() {
+  printf '%s' "$_STATE_DIR_DEFAULT"
+}
+
+_state_file() {
+  printf '%s/brightness' "$(_state_dir)"
+}
+
+_brightness() {
+  # device,class,current,max,percent — the percentage is computed from
+  # current/max instead of read from the fifth field, which older
+  # brightnessctl releases do not print
+  _line=$(/usr/bin/brightnessctl -m) || return 1
+  _cur=$(printf '%s' "$_line" | cut -d, -f3)
+  _max=$(printf '%s' "$_line" | cut -d, -f4)
+
+  [ -n "$_cur" ] && [ -n "$_max" ] && [ "$_max" -gt 0 ] 2>/dev/null || return 1
+  printf '%d' $((_cur * 100 / _max))
+}
+
+_set_brightness() {
+  /usr/bin/brightnessctl set "${1}%"
+}
+
+_state_read() {
+  [ -f "$(_state_file)" ] || return 0
+  sed -n "s/^${1}=//p" "$(_state_file)"
+}
+
+_state_write() {
+  mkdir -p "$(_state_dir)" || return 1
+  printf 'saved=%s\napplied=%s\n' "$1" "$2" > "$(_state_file)"
+}
+
+_state_clear() {
+  rm -f "$(_state_file)"
+}
+
+##
+## Brightness
+##
+
+_dim() {
+  _target="${1:-5}"
+  _cur="$(_brightness)"
+
+  [ -n "$_cur" ] || { echo "idlerc: brightness unreadable" >&2; return 1; }
+
+  # a pending dim keeps the original value; it must not be overwritten with
+  # the already-dimmed one
+  _saved="$(_state_read saved)"
+  [ -n "$_saved" ] || _saved="$_cur"
+
+  # never brightens: a screen already at or below the target — including one
+  # the user turned all the way down — is left alone. A pending marker is kept:
+  # overwriting it with "-" would make undim give up and leave the screen dark.
+  if [ "$_cur" -le "$_target" ]; then
+    _applied="$(_state_read applied)"
+    [ -n "$_applied" ] || _applied="-"
+    _state_write "$_saved" "$_applied"
+    return 0
+  fi
+
+  _set_brightness "$_target" || return 1
+
+  # record what reading it back returns: `set 5%` can land on 4%, and undim
+  # compares against this number to tell our change from the user's
+  _state_write "$_saved" "$(_brightness)"
+}
+
+_undim() {
+  _saved="$(_state_read saved)"
+  [ -n "$_saved" ] || return 0
+
+  _applied="$(_state_read applied)"
+  _cur="$(_brightness)"
+
+  # we never applied anything: just drop the record
+  if [ -z "$_applied" ] || [ "$_applied" = "-" ]; then
+    _state_clear
+    return 0
+  fi
+
+  # the user changed the brightness after the dim: do not fight them
+  if [ "$_cur" != "$_applied" ]; then
+    _state_clear
+    return 0
+  fi
+
+  _set_brightness "$_saved"
+  _state_clear
+}
+
+##
+## DPMS
+##
+
+_dpms() {
+  case "$1" in
+    off) /usr/bin/hyprctl dispatch -- 'hl.dsp.dpms({ action = "off" })' ;;
+    on) /usr/bin/hyprctl dispatch -- 'hl.dsp.dpms({ action = "on" })' ;;
+    *) echo "idlerc: usage: dpms off|on" >&2; return 1 ;;
+  esac
+}
+
+##
+## Session
+##
+
+_lock() {
+  /usr/bin/systemctl --user start hyprlock
+}
+
+_unlock() {
+  /usr/bin/systemctl --user stop hyprlock 2>/dev/null
+  _undim
+}
+
+_before_sleep() {
+  _lock
+}
+
+_after_sleep() {
+  _dpms on
+  _undim
+}
+
+##
+## Diagnostics
+##
+
+_status() {
+  printf 'brightness: %s%%\n' "$(_brightness)"
+  printf 'state: %s\n' "$(_state_file)"
+  if [ -f "$(_state_file)" ]; then
+    printf '  saved:   %s\n' "$(_state_read saved)"
+    printf '  applied: %s\n' "$(_state_read applied)"
+  else
+    printf '  (no pending dim)\n'
+  fi
+}
+
+_main() {
+  [ "$#" -gt 0 ] || { echo "idlerc: missing event" >&2; return 1; }
+
+  case "$1" in
+    dim) shift; _dim "$@" ;;
+    undim) _undim ;;
+    dpms) shift; _dpms "$@" ;;
+    lock) _lock ;;
+    unlock) _unlock ;;
+    before-sleep) _before_sleep ;;
+    after-sleep) _after_sleep ;;
+    status) _status ;;
+    *) echo "idlerc: unknown event: $1" >&2; return 1 ;;
+  esac
+}
+
+_main "$@"
