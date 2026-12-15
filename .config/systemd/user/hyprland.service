@@ -6,8 +6,10 @@ Wants=graphical-session-pre.target
 After=graphical-session-pre.target
 
 [Service]
+Type=notify
 Slice=hyprland.slice
 ExecStart=/usr/bin/hyprland
 OOMScoreAdjust=-500
+TimeoutStartSec=30
 Restart=on-failure
 RestartSec=1
