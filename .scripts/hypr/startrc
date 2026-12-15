@@ -1,0 +1,18 @@
+#!/bin/sh
+
+##
+## Hyprland session start
+##
+## ExecStart of hyprland.service (system side): pid 1 runs it under
+## PAMName=login, so this process is the logind session on the VT, and it stays
+## the session leader while the compositor lives.
+##
+## --wait makes systemctl block until the user unit hyprland.service finishes.
+## That is what keeps this unit active (and the PAM session open) for the whole
+## graphical session; without it, systemctl would return at the start request
+## and the session would close right away.
+##
+## exec replaces this shell, so there is no extra process around.
+##
+
+exec /usr/bin/systemctl --user start hyprland.service --wait
