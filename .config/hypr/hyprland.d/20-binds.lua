@@ -22,11 +22,8 @@ hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("$HOME/.scripts/hypr/terminalrc"))
 -- Start terminal on scratchpad
 hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("$HOME/.scripts/hypr/scratchpadrc"))
 
--- Start power menu
-hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("$HOME/.scripts/hypr/powerrc --popup"))
-
--- Start clipboard menu
-hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.scripts/hypr/clipboardrc --popup"))
+-- Clipboards
+hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
 
 -- Start keychain
 hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("$HOME/.scripts/hypr/keychainrc"))

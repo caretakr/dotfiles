@@ -72,8 +72,6 @@
 !.config/systemd
 !.config/systemd/user
 
-!.config/systemd/user/clipboard.service
-!.config/systemd/user/clipboard.slice
 
 !.config/systemd/user/default.target.wants
 
@@ -152,7 +150,6 @@
 !.config/systemd/user/wayland-session.target
 !.config/systemd/user/wayland-session.target.wants
 
-!.config/systemd/user/wayland-session.target.wants/clipboard.service
 !.config/systemd/user/wayland-session.target.wants/dunst.service
 !.config/systemd/user/wayland-session.target.wants/kanshi.service
 !.config/systemd/user/wayland-session.target.wants/keepassxc.service
