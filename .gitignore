@@ -190,9 +190,9 @@
 !.config/tmuxp/**/*
 
 !.config/waybar
-!.config/waybar/hyprland.jsonc
-!.config/waybar/sway.jsonc
+!.config/waybar/left.jsonc
 !.config/waybar/style.css
+!.config/waybar/top.jsonc
 
 !.config/waybar/modules
 !.config/waybar/modules/**
