@@ -1,4 +1,7 @@
 [Slice]
+CPUWeight=1000
+IOWeight=3750
+StartupIOWeight=3750
 MemorySwapMax=0
 MemoryZSwapMax=0
 ManagedOOMPreference=avoid

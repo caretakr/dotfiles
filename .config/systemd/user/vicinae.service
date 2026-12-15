@@ -12,7 +12,8 @@ ExecReload=/bin/kill -HUP $MAINPID
 Restart=always
 RestartSec=60
 KillMode=process
-Nice=5
+CPUWeight=2000
+IOWeight=3750
 
 [Install]
 WantedBy=wayland-session.target
