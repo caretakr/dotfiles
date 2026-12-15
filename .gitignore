@@ -64,21 +64,10 @@
 !.config/nvim
 !.config/nvim/**/*
 
-!.config/sway
-!.config/sway/config
 
-!.config/sway/config.d
-!.config/sway/config.d/**/*.d
-!.config/sway/config.d/**/*.conf
 
-!.config/swaybg
-!.config/swaybg/service.conf
 
-!.config/swayidle
-!.config/swayidle/service.conf
 
-!.config/swaylock
-!.config/swaylock/config
 
 !.config/systemd
 !.config/systemd/user
@@ -144,22 +133,10 @@
 !.config/systemd/user/ssh-agent.service
 !.config/systemd/user/ssh-agent.slice
 
-!.config/systemd/user/sway.service
-!.config/systemd/user/sway.slice
 
-!.config/systemd/user/sway-session.target
-!.config/systemd/user/sway-session.target.wants
 
-!.config/systemd/user/sway-session.target.wants/swaybg.service
-!.config/systemd/user/sway-session.target.wants/swayidle.service
-!.config/systemd/user/sway-session.target.wants/waybar@sway.service
-!.config/systemd/user/sway-session.target.wants/wlsunset.service
 
-!.config/systemd/user/swaybg.service
-!.config/systemd/user/swaybg.slice
 
-!.config/systemd/user/swayidle.service
-!.config/systemd/user/swayidle.slice
 
 !.config/systemd/user/tmux@.service
 
@@ -183,8 +160,6 @@
 !.config/systemd/user/wayland-session.target.wants/tmux@scratchpad.service
 !.config/systemd/user/wayland-session.target.wants/udiskie.service
 
-!.config/systemd/user/wlsunset.service
-!.config/systemd/user/wlsunset.slice
 
 !.config/tmuxp
 !.config/tmuxp/**/*
@@ -197,22 +172,12 @@
 !.config/waybar/modules/**
 !.config/waybar/modules/**/*.jsonc
 
-!.config/wlsunset
-!.config/wlsunset/service.conf
 
 !.librewolf
 !.librewolf/librewolf.overrides.cfg
 
 !.scripts
 
-!.scripts/sway
-!.scripts/sway/*rc
-!.scripts/sway/initrc.d
-!.scripts/sway/initrc.d/**/*.d
-!.scripts/sway/initrc.d/**/*.sh
-!.scripts/sway/postrc.d
-!.scripts/sway/postrc.d/**/*.d
-!.scripts/sway/postrc.d/**/*.sh
 
 !.scripts/hypr
 !.scripts/hypr/**/*
