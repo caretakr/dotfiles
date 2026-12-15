@@ -15,25 +15,6 @@ export VISUAL="$EDITOR"
 export PAGER="less"
 
 ##
-## Proxy
-##
-
-export SOCKS_VERSION="5"
-
-export HTTP_PROXY="http://127.0.0.1:8118"
-export SOCKS_PROXY="socks$SOCKS_VERSION://10.64.0.1:1080"
-export http_proxy="$HTTP_PROXY"
-export HTTPS_PROXY="$HTTP_PROXY"
-export https_proxy="$HTTPS_PROXY"
-export FTP_PROXY="$HTTP_PROXY"
-export ftp_proxy="$FTP_PROXY"
-export RSYNC_PROXY="$HTTP_PROXY"
-export rsync_proxy="$rsync_proxy"
-
-export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,fc00::/7,fe80::/10,*.local,*.localhost,*.home.arpa,*.lan,*.internal"
-export no_proxy="$NO_PROXY"
-
-##
 ## XDG variables
 ##
 
