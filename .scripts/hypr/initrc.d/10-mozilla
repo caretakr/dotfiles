@@ -1,7 +1,0 @@
-#!/bin/sh
-
-#
-# Mozilla startup
-#
-
-export MOZ_USE_XINPUT2=1
