@@ -145,6 +145,7 @@
 !.config/systemd/user/udiskie.service
 !.config/systemd/user/udiskie.slice
 
+!.config/systemd/user/vicinae.service
 !.config/systemd/user/waybar@.service
 !.config/systemd/user/waybar.slice
 
@@ -159,6 +160,7 @@
 !.config/systemd/user/wayland-session.target.wants/tmux@terminal.service
 !.config/systemd/user/wayland-session.target.wants/tmux@scratchpad.service
 !.config/systemd/user/wayland-session.target.wants/udiskie.service
+!.config/systemd/user/wayland-session.target.wants/vicinae.service
 
 
 !.config/tmuxp

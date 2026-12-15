@@ -14,7 +14,7 @@ hl.bind("SUPER + ALT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
 
 -- Start launcher
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("$HOME/.scripts/hypr/launcherrc --popup"))
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- Start terminal
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("$HOME/.scripts/hypr/terminalrc"))
