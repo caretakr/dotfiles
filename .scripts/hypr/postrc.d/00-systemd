@@ -4,13 +4,28 @@
 # Systemd startup
 #
 
+_instance="${XDG_RUNTIME_DIR}/hypr/${HYPRLAND_INSTANCE_SIGNATURE}"
+_lock="${_instance}/hyprland.lock"
+
+# The IPC sockets (.socket, .socket2) appear in STAGE_PRIORITY, before the
+# Wayland display exists, so waiting on them only is not enough: the session
+# services start while no wayland-N socket is listening and the first Wayland
+# client dies with "Failed to create wl_display (Connection refused)".
+#
+# hyprland.lock is written at the end of startCompositor(), after the READY=1
+# notification: line 1 is the compositor pid, line 2 the Wayland socket name
+# (Compositor.cpp, createLockFile()). Waiting for it is waiting for the display
+# to be there.
 while
   [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ] ||
-    [ ! -S "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock" ] ||
-    [ ! -S "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock" ]
+    [ ! -s "$_lock" ] ||
+    [ ! -S "${XDG_RUNTIME_DIR}/$(sed -n 2p "$_lock" 2>/dev/null)" ]
 do
-  sleep 1
+  sleep 0.1
 done
+
+WAYLAND_DISPLAY="$(sed -n 2p "$_lock")"
+export WAYLAND_DISPLAY
 
 if command -v /usr/bin/dbus-update-activation-environment >/dev/null 2>&1; then
   /usr/bin/dbus-update-activation-environment --systemd \
