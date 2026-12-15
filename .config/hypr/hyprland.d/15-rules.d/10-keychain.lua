@@ -13,7 +13,7 @@
 hl.window_rule({
     match = {
         class = "(org.keepassxc.KeePassXC)",
-        initial_title = "^(Unlock Database - KeePassXC|KeePassXC -  Access Request)$",
+        initial_title = "^(Unlock Database - KeePassXC|KeePassXC - +Access Request)$",
     },
     workspace = "special:keychain silent",
 })
@@ -26,7 +26,7 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "(org.keepassxc.KeePassXC)",
-        initial_title = "^(Unlock Database - KeePassXC|KeePassXC -  Access Request)$",
+        initial_title = "^(Unlock Database - KeePassXC|KeePassXC - +Access Request)$",
     },
     no_anim = true,
 })
@@ -34,7 +34,7 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "(org.keepassxc.KeePassXC)",
-        initial_title = "^(Unlock Database - KeePassXC|KeePassXC -  Access Request)$",
+        initial_title = "^(Unlock Database - KeePassXC|KeePassXC - +Access Request)$",
     },
     float = true,
 })
@@ -42,7 +42,7 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "(org.keepassxc.KeePassXC)",
-        initial_title = "^(Unlock Database - KeePassXC|KeePassXC -  Access Request)$",
+        initial_title = "^(Unlock Database - KeePassXC|KeePassXC - +Access Request)$",
     },
     pin = true,
 })
@@ -50,7 +50,7 @@ hl.window_rule({
 hl.window_rule({
     match = {
         class = "(org.keepassxc.KeePassXC)",
-        initial_title = "^(Unlock Database - KeePassXC|KeePassXC -  Access Request)$",
+        initial_title = "^(Unlock Database - KeePassXC|KeePassXC - +Access Request)$",
     },
     stay_focused = true,
 })
