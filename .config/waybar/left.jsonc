@@ -1,0 +1,10 @@
+{
+  "include": [
+    "~/.config/waybar/modules/hyprland/workspaces.jsonc",
+  ],
+  "name": "left",
+  "position": "left",
+  "width": 56,
+  "no-center": true,
+  "modules-left": ["hyprland/workspaces"],
+}

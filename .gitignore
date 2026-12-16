@@ -100,7 +100,8 @@
 !.config/systemd/user/hyprland-session.target.wants/hyprsocket.service
 !.config/systemd/user/hyprland-session.target.wants/hyprsunset.service
 !.config/systemd/user/hyprland-session.target.wants/hyprsunset-update.timer
-!.config/systemd/user/wayland-session.target.wants/waybar@top.service
+!.config/systemd/user/wayland-session.target.wants/waybar@left.service
+!.config/systemd/user/wayland-session.target.wants/waybar@right.service
 
 !.config/systemd/user/hyprlock.service
 !.config/systemd/user/hyprlock.slice
@@ -170,7 +171,8 @@
 
 !.config/waybar
 !.config/waybar/style.css
-!.config/waybar/top.jsonc
+!.config/waybar/left.jsonc
+!.config/waybar/right.jsonc
 
 !.config/waybar/modules
 !.config/waybar/modules/**
