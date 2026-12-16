@@ -1,0 +1,9 @@
+{
+  "include": [
+    "~/.config/waybar/modules/wlr/taskbar.jsonc",
+  ],
+  "name": "left",
+  "position": "left",
+  "width": 56,
+  "modules-left": ["wlr/taskbar"],
+}

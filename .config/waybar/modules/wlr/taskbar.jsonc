@@ -1,7 +1,7 @@
 {
   "wlr/taskbar": {
     "format": "{icon}",
-    "icon-size": 32,
+    "icon-size": 24,
     "icon-theme": "Numix-Circle",
     "tooltip-format": "{title}",
     "on-click": "activate",

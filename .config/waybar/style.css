@@ -65,6 +65,8 @@ window#waybar.top box.modules-right > widget > #battery {
 }
 
 window#waybar.left > box {
+  margin-top: 12px;
+  margin-bottom: 12px;
   margin-left: 24px;
 }
 
@@ -125,6 +127,33 @@ window#waybar #workspaces button:hover,
 window#waybar #workspaces button.active {
   color: rgb(36, 39, 58);
   background: rgb(198, 160, 246);
+}
+
+/* The left bar is vertical: one 32px button per open window, stacked. */
+window#waybar.left #taskbar button {
+  padding: 4px;
+}
+
+window#waybar.left #taskbar button:hover,
+window#waybar.left #taskbar button.active {
+  color: rgb(36, 39, 58);
+  background: rgb(198, 160, 246);
+}
+
+window#waybar.left #taskbar button.minimized {
+  color: rgba(202, 211, 245, 0.5);
+}
+
+window#waybar.left #taskbar button:first-child {
+  border-radius: 4px 4px 0 0;
+}
+
+window#waybar.left #taskbar button:last-child {
+  border-radius: 0 0 4px 4px;
+}
+
+window#waybar.left #taskbar button:first-child:last-child {
+  border-radius: 4px;
 }
 
 window#waybar #tray {
