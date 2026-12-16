@@ -1,202 +1,266 @@
-/**
- * Styles
- */
+@import "themes/catppuccin-mocha.css";
 
 * {
-  margin: 0;
-  padding: 0;
-  opacity: 1;
+	font-family: "GoogleSansCode Nerd Font", monospace;
+	font-size: 13px;
+	font-weight: 500;
+	color: @m_fg;
 }
 
-@keyframes alert {
-  to {
-    color: rgb (248, 248, 242);
-    background: rgb(255, 85, 85);
-    border: none;
-    /* border-radius: 4px; */
-  }
+#waybar {
+	background-color: @m_shadow;
+}
+#waybar > box {
+	margin: 3px;
+	background-color: @m_bg_0;
 }
 
-window#waybar {
-  color: rgb(202, 211, 245);
-
-  /* background: linear-gradient( */
-  /*   to bottom, */
-  /*   rgba(30, 30, 46, 0.8), */
-  /*   rgba(30, 30, 46, 0) */
-  /* ); */
-
-  background: none;
+.module {
+	margin-bottom: -1px; /* Vertically align modules */
 }
 
-window#waybar.top > box {
-  margin-top: 12px;
-  margin-right: 24px;
-  margin-left: 24px;
-  margin-bottom: 12px;
+.modules-center {
+	padding-left: 14px; /* Center center modules */
 }
 
-window#waybar.top box.modules-left > widget > *,
-window#waybar.top box.modules-center > widget > *,
-window#waybar.top box.modules-right > widget > * {
-  background: rgba(30, 30, 46, 0.9);
+button {
+	border: none;
+	border-radius: 16px;
+	padding: 0 10px;
+	min-width: 16px;
+	min-height: 24px;
+}
+button:hover {
+	background-color: @m_bg_alt;
+	background-image: none;
+	color: @m_fg_alt;
 }
 
-window#waybar.top box.modules-left > widget > *,
-window#waybar.top box.modules-center > widget > *,
-window#waybar.top box.modules-right > widget > #tray {
-  border-radius: 4px;
+tooltip {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+tooltip box {
+	margin: -4px;
+	padding: 0 6px;
 }
 
-window#waybar.top box.modules-right > widget > #tray {
-  margin-right: 4px;
+menu {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+menu menuitem {
+	margin: 0 2px;
+}
+menu menuitem:hover {
+	background-color: @m_bg_alt;
+}
+menu separator {
+	margin: 0 2px;
+	background-color: @m_bg_alt;
 }
 
-window#waybar.top box.modules-right > widget > #wireplumber {
-  margin-left: 4px;
-  padding-right: 8px;
+/* Left modules */
 
-  border-radius: 4px 0 0 4px;
+#custom-user {
+	padding: 0 16px;
+}
+box:hover > #custom-user, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-user:hover {
+	color: @m_fg_alt;
 }
 
-window#waybar.top box.modules-right > widget > #battery {
-  padding-right: 8px;
-  border-radius: 0 4px 4px 0;
+#workspaces {
+	padding: 0 1px;
+	background-color: @m_bg_1;
+}
+#workspaces button.active label,
+#workspaces button.focused label {
+	font-size: 18.75px;
+	color: @m_accent;
 }
 
-window#waybar.left > box {
-  margin-left: 24px;
+#window {
+	margin: -1px 0; /* https://github.com/Alexays/Waybar/issues/2026 */
+	padding-left: 12px;
 }
 
-window#waybar.left box.modules-left > widget > *,
-window#waybar.left box.modules-center > widget > *,
-window#waybar.left box.modules-right > widget > * {
-  background: rgba(30, 30, 46, 1);
+/* Center modules */
+
+#temperature {
+	background-color: @m_bg_1;
+}
+#temperature.critical {
+	color: @m_critical;
 }
 
-window#waybar.left box.modules-left > widget > *,
-window#waybar.left box.modules-center > widget > *,
-window#waybar.left box.modules-right > widget > #tray {
-  border-radius: 4px;
+#memory {
+	background-color: @m_bg_2;
+}
+#memory.warning {
+	color: @m_warning;
+}
+#memory.critical {
+	color: @m_critical;
 }
 
-/* window#waybar.left box.modules-right > widget > #tray { */
-/*   margin-right: 4px; */
-/* } */
-/**/
-/* window#waybar.left box.modules-right > widget > #wireplumber { */
-/*   margin-left: 4px; */
-/*   padding-right: 8px; */
-/**/
-/*   border-radius: 4px 0 0 4px; */
-/* } */
-/**/
-/* window#waybar.left box.modules-right > widget > #battery { */
-/*   padding-right: 8px; */
-/*   border-radius: 0 4px 4px 0; */
-/* } */
-
-window#waybar widget button {
-  border: none;
-  border-radius: 0px;
+#cpu {
+	background-color: @m_bg_3;
+}
+#cpu.warning {
+	color: @m_warning;
+}
+#cpu.critical {
+	color: @m_critical;
 }
 
-window#waybar widget button:first-child {
-  border-radius: 4px 0 0 4px;
+#custom-distro {
+	font-size: 18.75px;
+	padding: 0 10px 0 5px;
+	background-color: @m_accent;
+	color: @m_bg_0;
 }
 
-window#waybar widget button:last-child {
-  border-radius: 0 4px 4px 0;
+#idle_inhibitor {
+	background-color: @m_bg_3;
+}
+#idle_inhibitor:hover,
+#idle_inhibitor.deactivated {
+	color: @m_fg_alt;
+}
+#clock.time {
+	padding-right: 6px;
+	background-color: @m_bg_3;
 }
 
-window#waybar widget button:hover {
-  box-shadow: inherit;
-  text-shadow: inherit;
+#clock.date {
+	padding-left: 6px;
+	background-color: @m_bg_2;
+}
+#clock.date:hover {
+	color: @m_fg_alt;
 }
 
-window#waybar #workspaces button,
-window#waybar #taskbar button {
-  padding: 4px 8px 4px;
-
-  color: rgb(202, 211, 245);
+#network {
+	padding: 0 6px 0 4px;
+	background-color: @m_bg_1;
+}
+#network:hover {
+	color: @m_fg_alt;
+}
+#bluetooth {
+	padding: 0 4px;
+	background-color: @m_bg_1;
+}
+#bluetooth:hover {
+	color: @m_fg_alt;
+}
+#custom-update {
+	padding: 0 6px 0 1px;
+	background-color: @m_bg_1;
+}
+box:hover > #custom-update, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-update:hover {
+	color: @m_fg_alt;
 }
 
-window#waybar #workspaces button:hover,
-window#waybar #workspaces button.active {
-  color: rgb(36, 39, 58);
-  background: rgb(198, 160, 246);
+/* Right modules */
+
+#mpris {
+	padding: 0 12px;
+}
+#mpris:hover,
+#mpris.paused {
+	color: @m_fg_alt;
 }
 
-window#waybar #tray {
-  padding-left: 4px;
-  padding-right: 4px;
+#pulseaudio,
+#wireplumber {
+	background-color: @m_bg_1;
+}
+#pulseaudio:hover,
+#pulseaudio.output.muted,
+#pulseaudio.input.source-muted,
+#wireplumber:hover,
+#wireplumber.muted {
+	color: @m_fg_alt;
 }
 
-window#waybar #tray image {
-  padding: 4px;
+#backlight {
+	background-color: @m_bg_2;
 }
 
-window#waybar #custom-clock {
-  padding-left: 12px;
-  padding-right: 12px;
+#battery {
+	background-color: @m_bg_3;
+}
+#battery.warning {
+	color: @m_warning;
+}
+#battery.critical {
+	color: @m_critical;
+}
+#battery.charging {
+	color: @m_charging;
 }
 
-window#waybar #backlight,
-window#waybar #wireplumber,
-window#waybar #pulseaudio,
-window#waybar #temperature,
-window#waybar #cpu,
-window#waybar #memory {
-  padding-top: 4px;
-  padding-bottom: 4px;
+#custom-power {
+	font-size: 16px;
+	border-radius: 16px;
+	padding: 0 19px 0 16px;
+	color: @m_accent;
+}
+box:hover > #custom-power, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-power:hover {
+	background-color: @m_bg_alt;
 }
 
-window#waybar #backlight,
-window#waybar #wireplumber,
-window#waybar #temperature,
-window#waybar #cpu,
-window#waybar #memory {
-  min-width: 64px;
+/* Dividers */
+
+#custom-left,
+#custom-right,
+#custom-left_inverse,
+#custom-right_inverse {
+	font-size: 19.5px;
 }
 
-window#waybar #idle_inhibitor,
-window#waybar #network,
-window#waybar #battery,
-window#waybar #pulseaudio {
-  padding: 4px;
-  min-width: 24px;
+#custom-left.accent,
+#custom-right.accent {
+	color: @m_accent;
+}
+#custom-left.bg_1,
+#custom-right.bg_1 {
+	color: @m_bg_1;
+}
+#custom-left.bg_2,
+#custom-right.bg_2 {
+	background-color: @m_bg_1;
+	color: @m_bg_2;
+}
+#custom-left.bg_3,
+#custom-right.bg_3 {
+	background-color: @m_bg_2;
+	color: @m_bg_3;
 }
 
-window#waybar #network.wifi,
-window#waybar #network.ethernet,
-window#waybar #battery.plugged,
-window#waybar #battery.charging,
-window#waybar #pulseaudio.input.source-muted {
-  color: rgb(64, 160, 43);
+#custom-left_inverse.bg_3,
+#custom-right_inverse.bg_3 {
+	color: @m_bg_3;
 }
 
-window#waybar #network.linked,
-window#waybar #network.disconnected,
-window#waybar #network.disabled,
-window#waybar #battery.discharging,
-window#waybar #battery.warning-20,
-window#waybar #battery.critical-10,
-window#waybar #pulseaudio.input:not(.source-muted),
-window#waybar #temperature.critical {
-  color: rgb(230, 69, 83);
+/* Modules this config keeps from the old bar, drawn with the mechabar palette */
+
+#custom-clock {
+	padding: 0 14px;
+	background-color: @m_bg_1;
 }
 
-window#waybar #workspaces button.urgent,
-window#waybar #battery.warning-20,
-window#waybar #battery.critical-10,
-window#waybar #idle_inhibitor.activated,
-window#waybar #pulseaudio.input:not(.source-muted),
-window#waybar #temperature.critical {
-  color: rgb(230, 69, 83);
+#tray {
+	padding: 0 8px;
+}
 
-  animation-name: alert;
-  animation-duration: 0.5s;
-  animation-timing-function: steps(12);
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
+#disk {
+	padding: 0 8px 0 4px;
+	background-color: @m_bg_1;
 }

@@ -1,7 +1,15 @@
 {
-  "cpu#left": {
-    "interval": 5,
-    "rotate": 90,
-    "format": "<span font_family=\"Symbols Nerd Font Mono\" font_size=\"12pt\">󰻠</span> <span font_family=\"Noto Sans\" font_size=\"10pt\">{usage}<span font_family=\"Noto Sans\" font_size=\"6pt\" rise=\"4pt\">%</span></span>",
-  },
+	"cpu": {
+		"interval": 10,
+		"format": "󰍛 {usage}%",
+		"states": {
+			"warning": 75,
+			"critical": 90
+		},
+		"format-warning": "󰀨 {usage}%",
+		"format-critical": "󰀨 {usage}%",
+		"min-length": 8,
+		"max-length": 8,
+		"tooltip": false
+	}
 }

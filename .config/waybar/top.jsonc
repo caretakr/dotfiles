@@ -1,31 +1,55 @@
 {
-  "include": [
-    "~/.config/waybar/modules/hyprland/workspaces.jsonc",
-    "~/.config/waybar/modules/backlight.jsonc",
-    "~/.config/waybar/modules/battery.jsonc",
-    "~/.config/waybar/modules/clock.jsonc",
-    // "~/.config/waybar/modules/cpu.jsonc",
-    "~/.config/waybar/modules/inhibitor.jsonc",
-    // "~/.config/waybar/modules/memory.jsonc",
-    "~/.config/waybar/modules/network.jsonc",
-    "~/.config/waybar/modules/pulseaudio.jsonc",
-    // "~/.config/waybar/modules/temperature.jsonc",
-    "~/.config/waybar/modules/tray.jsonc",
-    "~/.config/waybar/modules/wireplumber.jsonc",
-  ],
-  "name": "hyprland",
-  "position": "top",
-  "height": 56,
-  "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["custom/clock"],
-  "modules-right": [
-    "tray",
-    "wireplumber",
-    "backlight",
-    "idle_inhibitor",
-    "pulseaudio#input",
-    "network#ethernet",
-    "network#wifi",
-    "battery",
-  ],
+	"mode": "dock",
+	"position": "top",
+	"layer": "top",
+	"width": 0,
+	"height": 0,
+	"margin": 0,
+	"spacing": 0,
+	"reload_style_on_change": true,
+
+	"include": [
+		"~/.config/waybar/modules/custom/*.jsonc",
+
+		"~/.config/waybar/modules/backlight.jsonc",
+		"~/.config/waybar/modules/battery.jsonc",
+		"~/.config/waybar/modules/clock.jsonc",
+		"~/.config/waybar/modules/inhibitor.jsonc",
+		"~/.config/waybar/modules/network.jsonc",
+		"~/.config/waybar/modules/pulseaudio.jsonc",
+		"~/.config/waybar/modules/tray.jsonc",
+		"~/.config/waybar/modules/wireplumber.jsonc",
+
+		"~/.config/waybar/modules/hyprland/workspaces.jsonc"
+	],
+
+	"modules-left": [
+		"custom/left#bg_1",
+		"hyprland/workspaces",
+		"custom/right#bg_1"
+	],
+
+	"modules-center": [
+		"custom/left#bg_1",
+		"custom/clock",
+		"custom/right#bg_1"
+	],
+
+	"modules-right": [
+		"tray",
+
+		"custom/left#bg_1",
+		"wireplumber",
+		"pulseaudio#input",
+		"network#ethernet",
+		"network#wifi",
+
+		"custom/left#bg_2",
+		"backlight",
+
+		"custom/left#bg_3",
+		"idle_inhibitor",
+		"battery",
+		"custom/left_inverse#bg_3"
+	]
 }

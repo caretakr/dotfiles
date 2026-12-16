@@ -1,0 +1,10 @@
+{
+	"disk": {
+		"interval": 30,
+		"path": "/",
+		"format": "󰋊 {percentage_used}%",
+		"tooltip-format": "Disk Used: {used} / {total} ({percentage_used}%)",
+		"min-length": 8,
+		"max-length": 8
+	}
+}

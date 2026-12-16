@@ -1,9 +1,15 @@
 {
-  "temperature": {
-    "thermal-zone": 2,
-    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-    "interval": 5,
-    "critical-threshold": 60,
-    "format": "<span font_family=\"Symbols Nerd Font Mono\" font_size=\"12pt\"></span> <span font_family=\"Noto Sans\" font_size=\"10pt\">{temperatureC}<span font_family=\"Noto Sans\" font_size=\"6pt\" rise=\"4pt\">°</span></span>",
-  },
+	"temperature": {
+		"thermal-zone": 1,
+		"interval": 10,
+		"format": "{icon} {temperatureC}°C",
+		"format-icons": [
+			"󱃃", "󰔏", "󱃂"
+		],
+		"critical-threshold": 90,
+		"format-critical": "󰀦 {temperatureC}°C",
+		"min-length": 9,
+		"max-length": 9,
+		"tooltip-format": "In Fahrenheit: {temperatureF}°F"
+	}
 }
