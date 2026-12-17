@@ -1,0 +1,24 @@
+#!/bin/bash
+
+##
+## Hermes
+##
+
+main() {
+  hyprctl dispatch -- 'hl.dsp.workspace.toggle_special("hermes")'
+
+  if ! hyprctl clients -j | jq -e '.[] | select(.class == "hermes")' > /dev/null 2>&1; then
+    systemd-run --user \
+      --nice=15 \
+      --slice="hermes" \
+      --unit="hermes-$(uuidgen)" \
+      chromium \
+      --app="https://hermes.caretakr.dev" \
+      --class="hermes" \
+      --user-data-dir="$HOME/.local/share/hermes/chromium" \
+      --no-first-run \
+      --no-default-browser-check
+  fi
+}
+
+main "$@"

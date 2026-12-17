@@ -28,6 +28,9 @@ hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/h
 -- Start keychain
 hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("$HOME/.scripts/hypr/keychainrc"))
 
+-- Start Hermes
+hl.bind("SUPER + ALT + H", hl.dsp.exec_cmd("$HOME/.scripts/hypr/hermesrc"))
+
 -- Start bluetooth manager
 hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("$HOME/.scripts/hypr/bluemanrc"))
 
