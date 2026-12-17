@@ -1,18 +1,18 @@
 --
 -- Hermes config
 --
--- The Chromium app window has a class of its own (--class=hermes), so the
--- popup is placed the way blueman is: the workspace rule in
--- 10-general.d/10-hermes.lua holds the geometry, and the window rule parks the
--- window in the special workspace before it is shown.
+-- The Chromium app window gets its app_id from the app URL, not from --class:
+-- `chrome-hermes.caretakr.dev__-Default` (the profile is the dedicated
+-- user-data-dir). Match the host prefix so a profile suffix change does not
+-- orphan the rule.
 
 hl.window_rule({
-    match = { class = "(hermes)" },
+    match = { class = "^(chrome-hermes\\.caretakr\\.dev)" },
     workspace = "special:hermes silent",
 })
 
 hl.window_rule({
-    match = { class = "(hermes)" },
+    match = { class = "^(chrome-hermes\\.caretakr\\.dev)" },
     no_anim = true,
 })
 
@@ -22,8 +22,14 @@ hl.window_rule({
 -- Showing it here is what makes every launch behave like the keybind. The move
 -- is not needed: the rule already put it there.
 
+local HERMES_CLASS_PREFIX = "chrome-hermes.caretakr.dev"
+
+local function is_hermes(class)
+    return class ~= nil and class:sub(1, #HERMES_CLASS_PREFIX) == HERMES_CLASS_PREFIX
+end
+
 hl.on("window.open", function(window)
-    if not window or window.class ~= "hermes" then
+    if not window or not is_hermes(window.class) then
         return
     end
 
